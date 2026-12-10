@@ -1,59 +1,38 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Calendar, CheckCircle2, Mail, Phone } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import { businessData } from "@/data/businessData";
 import { buildTelHref, buildWhatsAppHref } from "@/lib/links";
 import { EyebrowTag, SectionHeading, SectionSubheading } from "./BrandElements";
-import { useQuoteSelection } from "./QuoteSelectionContext";
 import { SafeImage } from "./SafeImage";
 import { TextReveal } from "./TextReveal";
 
 export function BookingSection() {
-  const { bookingSection, contact, services } = businessData;
-  const { selectedServiceId, setSelectedServiceId, nameInputRef } =
-    useQuoteSelection();
+  const { bookingSection, contact } = businessData;
 
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [preferredDate, setPreferredDate] = useState("");
-  const [vehicleType, setVehicleType] = useState("");
-  const [message, setMessage] = useState("");
+  const [carModel, setCarModel] = useState("");
+  const [serviceNeeded, setServiceNeeded] = useState(
+    bookingSection.serviceOptions[0] ?? "Maintenance Valet"
+  );
+  const [postcode, setPostcode] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
-  const [submitted, setSubmitted] = useState(false);
 
-  const selectedService = services.find((s) => s.id === selectedServiceId);
-
-  const whatsappMessage = [
-    contact.whatsappPrefillMessage,
-    selectedService ? `Service: ${selectedService.title}` : "",
-    vehicleType ? `Vehicle Type: ${vehicleType}` : "",
-    preferredDate ? `Preferred Date: ${preferredDate}` : "",
-    fullName.trim() ? `Name: ${fullName.trim()}` : "",
-    phone.trim() ? `Phone: ${phone.trim()}` : "",
-    message.trim() ? `Notes: ${message.trim()}` : "",
-  ]
-    .filter(Boolean)
-    .join(" | ");
-
-  const whatsappHref = buildWhatsAppHref(contact.whatsappNumber, whatsappMessage);
   const telHref = buildTelHref(contact.phoneRaw);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (
-      !fullName.trim() ||
-      !email.trim() ||
-      !phone.trim() ||
-      !vehicleType ||
-      !selectedServiceId
-    ) {
-      setErrorMsg("Please complete all required fields marked with *.");
+    if (!carModel.trim() || !postcode.trim() || !serviceNeeded) {
+      setErrorMsg(
+        "Please enter your car make & model, service needed, and Manchester postcode."
+      );
       return;
     }
+
     setErrorMsg("");
-    setSubmitted(true);
+    const text = `Hi Lux Detailing, I'd like a quote for a ${serviceNeeded} on my ${carModel.trim()} in ${postcode.trim().toUpperCase()}.`;
+    const whatsappHref = buildWhatsAppHref(contact.whatsappNumber, text);
+    window.open(whatsappHref, "_blank", "noopener,noreferrer");
   }
 
   return (
@@ -105,213 +84,107 @@ export function BookingSection() {
               <div className="flex flex-wrap items-center gap-5">
                 <a
                   href={telHref}
-                  className="inline-flex items-center gap-2.5 text-xs font-medium text-white transition-colors hover:text-[#FD5303]"
+                  className="inline-flex items-center gap-2.5 text-sm font-medium text-white transition-colors hover:text-[#FD5303]"
                 >
-                  <span className="flex h-7 w-7 items-center justify-center rounded-[3px] bg-[#010101]/80 text-[#FD5303] ring-1 ring-[#222222]">
-                    <Phone className="h-3.5 w-3.5" />
+                  <span className="flex h-8 w-8 items-center justify-center rounded-[3px] bg-[#010101]/80 text-[#FD5303] ring-1 ring-[#222222]">
+                    <Phone className="h-4 w-4" />
                   </span>
                   <span>{contact.phoneDisplay}</span>
                 </a>
 
                 <a
-                  href={`mailto:${contact.email}`}
-                  className="inline-flex items-center gap-2.5 text-xs font-medium text-white transition-colors hover:text-[#FD5303]"
+                  href={buildWhatsAppHref(
+                    contact.whatsappNumber,
+                    contact.whatsappPrefillMessage
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 text-sm font-medium text-white transition-colors hover:text-[#FD5303]"
                 >
-                  <span className="flex h-7 w-7 items-center justify-center rounded-[3px] bg-[#010101]/80 text-[#FD5303] ring-1 ring-[#222222]">
-                    <Mail className="h-3.5 w-3.5" />
+                  <span className="flex h-8 w-8 items-center justify-center rounded-[3px] bg-[#010101]/80 text-[#FD5303] ring-1 ring-[#222222]">
+                    <MessageCircle className="h-4 w-4" />
                   </span>
-                  <span>{contact.email}</span>
+                  <span>WhatsApp Direct</span>
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Right Dark Form Card */}
-          <div className="rounded-[4px] border border-[#222222] bg-[#1B1B1B]/95 p-6 backdrop-blur-md sm:p-8 lg:col-span-7">
-            {submitted ? (
-              <div className="flex min-h-[340px] flex-col items-start justify-center">
-                <div className="flex h-10 w-10 items-center justify-center rounded-[4px] bg-[#FD5303]/15 text-[#FD5303]">
-                  <CheckCircle2 className="h-5 w-5" />
-                </div>
-                <h3 className="mt-4 font-heading text-2xl font-normal text-white">
-                  {bookingSection.successTitle}
-                </h3>
-                <p className="mt-2 max-w-md text-xs leading-relaxed text-[#AAAAAA] sm:text-sm">
-                  Thanks, {fullName}. Our Manchester specialist team will review
-                  your {selectedService?.title ?? "detailing"} enquiry and respond
-                  shortly. For immediate confirmation, message us on WhatsApp.
-                </p>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center rounded-[4px] bg-[#FD5303] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#E04802]"
-                  >
-                    {bookingSection.successWhatsappLabel}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setSubmitted(false)}
-                    className="inline-flex items-center justify-center rounded-[4px] border border-[#333333] px-4 py-2.5 text-xs font-medium text-[#AAAAAA] hover:text-white"
-                  >
-                    {bookingSection.successResetLabel}
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="booking-name"
-                      className="block text-[11px] font-medium text-[#E5E5E5]"
-                    >
-                      Full Name <span className="text-[#DC2626]">*</span>
-                    </label>
-                    <input
-                      ref={nameInputRef}
-                      id="booking-name"
-                      type="text"
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Enter your full name"
-                      className="mt-2 w-full border-b border-[#333333] bg-transparent pb-2 text-xs text-white placeholder:text-[#666666] focus:border-[#FD5303] focus:outline-none"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="booking-email"
-                      className="block text-[11px] font-medium text-[#E5E5E5]"
-                    >
-                      Email Address <span className="text-[#DC2626]">*</span>
-                    </label>
-                    <input
-                      id="booking-email"
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="Enter your email address"
-                      className="mt-2 w-full border-b border-[#333333] bg-transparent pb-2 text-xs text-white placeholder:text-[#666666] focus:border-[#FD5303] focus:outline-none"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="booking-phone"
-                      className="block text-[11px] font-medium text-[#E5E5E5]"
-                    >
-                      Phone Number <span className="text-[#DC2626]">*</span>
-                    </label>
-                    <input
-                      id="booking-phone"
-                      type="tel"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="Enter your phone number"
-                      className="mt-2 w-full border-b border-[#333333] bg-transparent pb-2 text-xs text-white placeholder:text-[#666666] focus:border-[#FD5303] focus:outline-none"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="booking-date"
-                      className="block text-[11px] font-medium text-[#E5E5E5]"
-                    >
-                      Preferred Date <span className="text-[#DC2626]">*</span>
-                    </label>
-                    <div className="relative mt-2">
-                      <input
-                        id="booking-date"
-                        type="date"
-                        value={preferredDate}
-                        onChange={(e) => setPreferredDate(e.target.value)}
-                        className="w-full border-b border-[#333333] bg-transparent pb-2 pr-6 text-xs text-white placeholder:text-[#666666] focus:border-[#FD5303] focus:outline-none [color-scheme:dark]"
-                      />
-                      <Calendar className="pointer-events-none absolute right-0 top-0 h-3.5 w-3.5 text-[#666666]" />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="booking-vehicle"
-                      className="block text-[11px] font-medium text-[#E5E5E5]"
-                    >
-                      Vehicle Type <span className="text-[#DC2626]">*</span>
-                    </label>
-                    <select
-                      id="booking-vehicle"
-                      value={vehicleType}
-                      onChange={(e) => setVehicleType(e.target.value)}
-                      className="mt-2 w-full border-b border-[#333333] bg-[#1B1B1B] pb-2 text-xs text-white focus:border-[#FD5303] focus:outline-none"
-                      required
-                    >
-                      <option value="">Select your vehicle type</option>
-                      {bookingSection.vehicleTypes.map((type) => (
-                        <option key={type} value={type}>
-                          {type}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="booking-service"
-                      className="block text-[11px] font-medium text-[#E5E5E5]"
-                    >
-                      Service Needed <span className="text-[#DC2626]">*</span>
-                    </label>
-                    <select
-                      id="booking-service"
-                      value={selectedServiceId}
-                      onChange={(e) => setSelectedServiceId(e.target.value)}
-                      className="mt-2 w-full border-b border-[#333333] bg-[#1B1B1B] pb-2 text-xs text-white focus:border-[#FD5303] focus:outline-none"
-                      required
-                    >
-                      <option value="">Select a service</option>
-                      {services.map((service) => (
-                        <option key={service.id} value={service.id}>
-                          {service.title}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="booking-message"
-                    className="block text-[11px] font-medium text-[#E5E5E5]"
-                  >
-                    Message
-                  </label>
-                  <textarea
-                    id="booking-message"
-                    rows={3}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Tell us about your vehicle or any special requests"
-                    className="mt-2 w-full resize-none border-b border-[#333333] bg-transparent pb-2 text-xs text-white placeholder:text-[#666666] focus:border-[#FD5303] focus:outline-none"
-                  />
-                </div>
-
-                {errorMsg && (
-                  <p className="text-xs font-medium text-[#DC2626]">{errorMsg}</p>
-                )}
-
-                <button
-                  type="submit"
-                  className="w-full rounded-[4px] bg-[#FD5303] py-3 text-xs font-medium text-white transition-colors hover:bg-[#E04802]"
+          {/* Right Dark 2-Click WhatsApp Quote Builder Card */}
+          <div className="rounded-[6px] border border-[#222222] bg-[#1B1B1B]/95 p-6 backdrop-blur-md sm:p-8 lg:col-span-7">
+            <form onSubmit={handleSubmit} noValidate className="space-y-6">
+              <div>
+                <label
+                  htmlFor="quote-car-model"
+                  className="block text-xs font-medium text-[#E5E5E5]"
                 >
-                  {bookingSection.submitLabel}
-                </button>
-              </form>
-            )}
+                  1. Car Make &amp; Model{" "}
+                  <span className="text-[#DC2626]">*</span>
+                </label>
+                <input
+                  id="quote-car-model"
+                  type="text"
+                  value={carModel}
+                  onChange={(e) => setCarModel(e.target.value)}
+                  placeholder="e.g., BMW X5"
+                  className="mt-2 w-full border-b border-[#333333] bg-transparent pb-2.5 text-sm text-white placeholder:text-[#666666] focus:border-[#FD5303] focus:outline-none"
+                  required
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="quote-service"
+                  className="block text-xs font-medium text-[#E5E5E5]"
+                >
+                  2. Service Needed <span className="text-[#DC2626]">*</span>
+                </label>
+                <select
+                  id="quote-service"
+                  value={serviceNeeded}
+                  onChange={(e) => setServiceNeeded(e.target.value)}
+                  className="mt-2 w-full border-b border-[#333333] bg-[#1B1B1B] pb-2.5 text-sm text-white focus:border-[#FD5303] focus:outline-none"
+                  required
+                >
+                  {bookingSection.serviceOptions.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="quote-postcode"
+                  className="block text-xs font-medium text-[#E5E5E5]"
+                >
+                  3. Manchester Postcode{" "}
+                  <span className="text-[#DC2626]">*</span>
+                </label>
+                <input
+                  id="quote-postcode"
+                  type="text"
+                  value={postcode}
+                  onChange={(e) => setPostcode(e.target.value)}
+                  placeholder="e.g., M1 1AE"
+                  className="mt-2 w-full border-b border-[#333333] bg-transparent pb-2.5 text-sm uppercase text-white placeholder:normal-case placeholder:text-[#666666] focus:border-[#FD5303] focus:outline-none"
+                  required
+                />
+              </div>
+
+              {errorMsg && (
+                <p className="text-xs font-medium text-[#F87171]">{errorMsg}</p>
+              )}
+
+              <button
+                type="submit"
+                className="flex w-full items-center justify-center gap-2 rounded-[4px] bg-[#FD5303] py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#E04802]"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>{bookingSection.submitLabel}</span>
+              </button>
+            </form>
           </div>
         </div>
       </div>

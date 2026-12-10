@@ -37,7 +37,7 @@ export function FaqSection() {
                   aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-[#FD5303]"
                 >
-                  <span className="text-xs font-medium text-[#010101] sm:text-[13px]">
+                  <span className="text-xs font-medium md:text-[20px] text-[#010101] sm:text-[13px]">
                     {item.question}
                   </span>
                   <span className="shrink-0 text-[#FD5303]">

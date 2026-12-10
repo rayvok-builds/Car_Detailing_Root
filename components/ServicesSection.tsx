@@ -8,13 +8,11 @@ import {
   SectionHeading,
   SectionSubheading,
 } from "./BrandElements";
-import { useQuoteSelection } from "./QuoteSelectionContext";
 import { SafeImage } from "./SafeImage";
 import { TextReveal } from "./TextReveal";
 
 export function ServicesSection() {
   const { services, servicesSection } = businessData;
-  const { selectServiceAndScroll } = useQuoteSelection();
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [scales, setScales] = useState<number[]>(() => services.map(() => 1));
 
@@ -74,6 +72,11 @@ export function ServicesSection() {
           <TextReveal delay={80} className="mt-3">
             <SectionHeading tone="dark">{servicesSection.heading}</SectionHeading>
           </TextReveal>
+          <TextReveal delay={140} className="mt-4">
+            <SectionSubheading tone="dark">
+              {servicesSection.subtitle}
+            </SectionSubheading>
+          </TextReveal>
         </div>
 
         {/* Full-Width Scroll-Stacking Service Cards */}
@@ -99,7 +102,9 @@ export function ServicesSection() {
                     transform: `scale(${scale})`,
                     transformOrigin: "top center",
                   }}
-                  className="rounded-[6px] border border-[#222222] bg-[#1B1B1B] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.65)] transition-transform duration-150 ease-out sm:p-10 lg:min-h-[500px] lg:p-12"
+                  className={`rounded-[6px] border bg-[#1B1B1B] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.65)] transition-transform duration-150 ease-out sm:p-10 lg:min-h-[500px] lg:p-12 ${
+                    service.badge ? "border-[#FD5303]/70" : "border-[#222222]"
+                  }`}
                 >
                   {/* Main Card Body: Image First on Mobile, Content First on Desktop */}
                   <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-12">
@@ -114,6 +119,17 @@ export function ServicesSection() {
 
                     <div className="order-2 flex flex-col justify-between lg:order-1 lg:col-span-6">
                       <div>
+                        <div className="mb-3 flex flex-wrap items-center gap-3">
+                          <span className="font-mono text-sm font-semibold uppercase tracking-[0.08em] text-[#FD5303]">
+                            {service.priceLabel}
+                          </span>
+                          {service.badge && (
+                            <span className="rounded-[3px] bg-[#FD5303] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
+                              {service.badge}
+                            </span>
+                          )}
+                        </div>
+
                         <h3 className="font-heading text-2xl font-normal tracking-[-0.025em] text-white sm:text-3xl lg:text-[40px] lg:leading-[44px]">
                           <span className="mr-3 font-mono text-[#FD5303]">
                             {service.number}
@@ -148,7 +164,8 @@ export function ServicesSection() {
                       <div className="mt-8">
                         <CtaButton
                           label={service.ctaLabel}
-                          onClick={() => selectServiceAndScroll(service.id)}
+                          href={service.whatsappUrl}
+                          external
                         />
                       </div>
                     </div>

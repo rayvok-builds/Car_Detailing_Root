@@ -1,10 +1,13 @@
 import { AboutSection } from "@/components/AboutSection";
 import { BeforeAfterSection } from "@/components/BeforeAfterSection";
 import { BookingSection } from "@/components/BookingSection";
+import { ComparisonSection } from "@/components/ComparisonSection";
 import { FaqSection } from "@/components/FaqSection";
 import { FinalCtaFooter } from "@/components/FinalCtaFooter";
 import { Hero } from "@/components/Hero";
+import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { Navbar } from "@/components/Navbar";
+import { ProblemCostSection } from "@/components/ProblemCostSection";
 import { ProcessSection } from "@/components/ProcessSection";
 import { QuoteSelectionProvider } from "@/components/QuoteSelectionContext";
 import { RecentWorkSection } from "@/components/RecentWorkSection";
@@ -24,12 +27,15 @@ export default function HomePage() {
             <AboutSection />
             <ServicesSection />
             <ProcessSection />
+            <ProblemCostSection />
             <BeforeAfterSection />
             <RecentWorkSection />
+            <ComparisonSection />
             <FaqSection />
             <BookingSection />
           </main>
           <FinalCtaFooter />
+          <MobileStickyBar />
         </div>
       </QuoteSelectionProvider>
     </SmoothScrollProvider>

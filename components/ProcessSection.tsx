@@ -41,7 +41,7 @@ export function ProcessSection() {
           </div>
         </div>
 
-        {/* Mobile Header (White Theme matching uploaded screenshot) + Right 50% Steps */}
+        {/* Mobile Header + Right 50% Step Cards (#1B1B1B cards with light text) */}
         <div className="flex flex-col justify-center bg-white px-4 py-14 sm:px-8 lg:px-12 lg:py-16">
           {/* Mobile-only clean white header */}
           <div className="mb-10 lg:hidden">
@@ -61,8 +61,8 @@ export function ProcessSection() {
           <div className="space-y-6">
             {howItWorks.steps.map((step, index) => (
               <TextReveal key={step.stepNumber} delay={index * 70}>
-                <div className="rounded-[10px] border border-[#222222] bg-[#1B1B1B] p-4 text-white sm:p-6 lg:border-[#E5E5E5] lg:bg-[#F8F8F8] lg:text-[#010101]">
-                  <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-[6px] bg-[#010101] sm:aspect-[16/10] lg:bg-[#E5E5E5]">
+                <div className="rounded-[10px] border border-[#222222] bg-[#1B1B1B] p-4 text-white sm:p-6">
+                  <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-[6px] bg-[#010101] sm:aspect-[16/10]">
                     <SafeImage
                       src={step.imageUrl}
                       alt={step.title}
@@ -72,15 +72,13 @@ export function ProcessSection() {
                   </div>
 
                   <div className="mt-5">
-                    <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em]">
-                      <span className="font-semibold text-[#FD5303]">
+                    <h3 className="flex items-baseline gap-2.5 font-heading text-lg font-medium tracking-[-0.015em] text-white sm:text-xl">
+                      <span className="font-mono text-base font-semibold text-[#FD5303] sm:text-lg">
                         {step.stepNumber}
                       </span>
-                      <span className="font-medium text-white  lg:text-[#010101]">
-                        {step.title}
-                      </span>
-                    </div>
-                    <p className="mt-2 text-[17px] font-normal leading-[22px] tracking-[0.26px] text-[#AAAAAA] lg:text-[#666666]">
+                      <span>{step.title}</span>
+                    </h3>
+                    <p className="mt-2 text-sm font-normal leading-[21px] text-[#AAAAAA]">
                       {step.shortAction}
                     </p>
                   </div>

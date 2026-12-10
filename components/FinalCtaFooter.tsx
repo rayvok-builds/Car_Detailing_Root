@@ -20,7 +20,6 @@ function ManchesterMapPreview({
         aria-label="Manchester service area map"
       >
         <rect width="320" height="190" fill="#E6E6E6" />
-        {/* Subtle city blocks */}
         <rect x="16" y="16" width="60" height="36" fill="#DCDCDC" />
         <rect x="90" y="14" width="76" height="40" fill="#DCDCDC" />
         <rect x="182" y="18" width="64" height="34" fill="#DCDCDC" />
@@ -31,7 +30,6 @@ function ManchesterMapPreview({
         <rect x="24" y="130" width="72" height="42" fill="#DCDCDC" />
         <rect x="112" y="128" width="80" height="44" fill="#DCDCDC" />
         <rect x="206" y="130" width="94" height="40" fill="#DCDCDC" />
-        {/* Arterial road lines */}
         <path
           d="M0 60H320M0 122H320M80 0V190M176 0V190M250 0V190M22 190L130 0M195 190L295 45"
           stroke="#FFFFFF"
@@ -69,7 +67,6 @@ function ManchesterMapPreview({
         </text>
       </svg>
 
-      {/* Center Orange Pin */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
         <div className="mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-[#FD5303] text-white shadow-md">
           <MapPin className="h-3.5 w-3.5" />
@@ -91,14 +88,14 @@ export function FinalCtaFooter() {
   );
 
   return (
-    <footer className="bg-[#010101] py-10 text-white lg:py-12">
+    <footer className="bg-[#010101] pb-24 pt-10 text-white md:py-12">
       <div className="mx-auto px-5 sm:px-8">
         <div className="grid gap-4 lg:grid-cols-12">
           {/* Left: Bay / Team Photo Card */}
           <div className="relative min-h-[280px] overflow-hidden rounded-[4px] border border-[#222222] bg-[#1B1B1B] lg:col-span-5">
             <SafeImage
               src={footer.teamImageUrl}
-              alt="Lux Detailing Manchester studio bay"
+              alt="Lux Detailing Manchester mobile and unit detailing"
               sizes="(max-width: 1024px) 100vw, 480px"
               className="object-cover"
             />
@@ -114,7 +111,7 @@ export function FinalCtaFooter() {
             </div>
           </div>
 
-          {/* Middle: Navigation + Areas + Contact + Socials */}
+          {/* Middle: Navigation + Areas + Contact & Hours + Socials */}
           <div className="flex flex-col justify-between rounded-[4px] border border-[#222222] bg-[#1B1B1B] p-6 lg:col-span-4">
             <div>
               <div className="grid grid-cols-2 gap-6">
@@ -123,18 +120,19 @@ export function FinalCtaFooter() {
                     {footer.navTitle}
                   </div>
                   <ul className="mt-3 space-y-2">
-                    {[...navbar.links, { label: footer.bookLinkLabel, href: "#quote-form" }].map(
-                      (link) => (
-                        <li key={link.label}>
-                          <a
-                            href={link.href}
-                            className="text-xs text-[#E5E5E5] transition-colors hover:text-[#FD5303]"
-                          >
-                            {link.label}
-                          </a>
-                        </li>
-                      )
-                    )}
+                    {[
+                      ...navbar.links,
+                      { label: footer.bookLinkLabel, href: "#quote-form" },
+                    ].map((link) => (
+                      <li key={link.label}>
+                        <a
+                          href={link.href}
+                          className="text-xs text-[#E5E5E5] transition-colors hover:text-[#FD5303]"
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
                   </ul>
                 </div>
 
@@ -161,18 +159,21 @@ export function FinalCtaFooter() {
                 <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#666666]">
                   {footer.contactTitle}
                 </div>
-                <div className="mt-2.5 space-y-1 text-xs text-[#E5E5E5]">
+                <div className="mt-2.5 space-y-1.5 text-xs text-[#E5E5E5]">
                   <div>
                     <a href={telHref} className="hover:text-[#FD5303]">
-                      {contact.phoneDisplay}
+                      Phone / WhatsApp: {contact.phoneDisplay} (+44 7464 772026)
                     </a>
                   </div>
+                  <div className="text-[#AAAAAA]">{contact.operatingHours}</div>
                   <div>
                     <a
-                      href={`mailto:${contact.email}`}
-                      className="hover:text-[#FD5303]"
+                      href={footer.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#FD5303] hover:underline"
                     >
-                      {contact.email}
+                      Instagram: {footer.instagramHandle}
                     </a>
                   </div>
                 </div>
@@ -186,25 +187,25 @@ export function FinalCtaFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="flex h-7 w-7 items-center justify-center rounded-[3px] border border-[#222222] bg-[#010101] text-[#FD5303] transition-colors hover:border-[#FD5303]"
+                  className="flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#222222] bg-[#010101] text-[#FD5303] transition-colors hover:border-[#FD5303]"
                 >
-                  <Instagram className="h-3.5 w-3.5" />
+                  <Instagram className="h-4 w-4" />
                 </a>
                 <a
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
-                  className="flex h-7 w-7 items-center justify-center rounded-[3px] border border-[#222222] bg-[#010101] text-[#FD5303] transition-colors hover:border-[#FD5303]"
+                  className="flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#222222] bg-[#010101] text-[#FD5303] transition-colors hover:border-[#FD5303]"
                 >
-                  <MessageCircle className="h-3.5 w-3.5" />
+                  <MessageCircle className="h-4 w-4" />
                 </a>
                 <a
                   href={telHref}
                   aria-label="Call us"
-                  className="flex h-7 w-7 items-center justify-center rounded-[3px] border border-[#222222] bg-[#010101] text-[#FD5303] transition-colors hover:border-[#FD5303]"
+                  className="flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#222222] bg-[#010101] text-[#FD5303] transition-colors hover:border-[#FD5303]"
                 >
-                  <Phone className="h-3.5 w-3.5" />
+                  <Phone className="h-4 w-4" />
                 </a>
               </div>
 

@@ -1,18 +1,110 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeftRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { businessData } from "@/data/businessData";
+import { businessData, type BeforeAfterPair } from "@/data/businessData";
 import { EyebrowTag, SectionHeading, SectionSubheading } from "./BrandElements";
 import { SafeImage } from "./SafeImage";
 import { TextReveal } from "./TextReveal";
+
+gsap.registerPlugin(ScrollTrigger);
+
+function ScrollRevealBeforeAfterCard({ pair }: { pair: BeforeAfterPair }) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [revealPercent, setRevealPercent] = useState(0);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    function updateProgress() {
+      const el = containerRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+
+      const startY = vh * 0.2;
+      const endY = -vh * 0.14;
+      const raw = ((startY - rect.top) / Math.max(1, startY - endY)) * 100;
+      setRevealPercent(Math.max(0, Math.min(100, raw)));
+    }
+
+    function onScroll() {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(updateProgress);
+    }
+
+    updateProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const lineOpacity = revealPercent > 1 && revealPercent < 99 ? 1 : 0;
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative mx-auto aspect-[4/4.6] w-full max-w-[440px] overflow-hidden rounded-[15px] border border-[#222222] bg-[#1B1B1B]"
+    >
+      <figure className="relative m-0 h-full w-full">
+        <SafeImage
+          src={pair.beforeImageUrl}
+          alt={`${pair.label} - Before`}
+          sizes="(max-width: 768px) 100vw, 440px"
+          className="object-cover"
+        />
+        <figcaption className="pointer-events-none absolute bottom-10 right-5 rounded-[4px] bg-[#010101]/65 px-3 py-1 text-[16px] font-medium text-[#f3edd4] backdrop-blur-xs">
+          Before
+        </figcaption>
+      </figure>
+
+      <div
+        className="absolute inset-0 overflow-hidden"
+        style={{
+          clipPath: `polygon(0 0, 100% 0, 100% ${revealPercent}%, 0 ${revealPercent}%)`,
+        }}
+      >
+        <figure className="relative m-0 h-full w-full">
+          <SafeImage
+            src={pair.afterImageUrl}
+            alt={`${pair.label} - After`}
+            sizes="(max-width: 768px) 100vw, 440px"
+            className="object-cover"
+          />
+          <figcaption className="pointer-events-none absolute left-5 top-8 rounded-[4px] bg-[#010101]/65 px-3 py-1 text-[16px] font-medium text-[#f3edd4] backdrop-blur-xs">
+            After
+          </figcaption>
+        </figure>
+      </div>
+
+      <div
+        className="pointer-events-none absolute left-0 h-[3px] w-full bg-[#f3edd4] transition-opacity duration-150"
+        style={{
+          top: `calc(${revealPercent}% - ${revealPercent >= 99 ? 3 : 0}px)`,
+          opacity: lineOpacity,
+        }}
+      />
+    </div>
+  );
+}
 
 export function BeforeAfterSection() {
   const { beforeAfter } = businessData;
   const [pairIndex, setPairIndex] = useState(0);
   const [sliderPercent, setSliderPercent] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
+
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const comparisonPinRef = useRef<HTMLDivElement | null>(null);
+  const afterWrapperRef = useRef<HTMLDivElement | null>(null);
+  const afterImgRef = useRef<HTMLImageElement | null>(null);
 
   const pairs = beforeAfter.pairs;
   const currentPair = pairs[pairIndex] ?? pairs[0];
@@ -54,6 +146,48 @@ export function BeforeAfterSection() {
     };
   }, [isDragging]);
 
+  useEffect(() => {
+    const pinEl = comparisonPinRef.current;
+    const afterWrapper = afterWrapperRef.current;
+    const afterImg = afterImgRef.current;
+    if (!pinEl || !afterWrapper || !afterImg) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: pinEl,
+          start: "center center",
+          end: () => "+=" + pinEl.offsetWidth,
+          scrub: true,
+          pin: true,
+          pinSpacing: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+        defaults: { ease: "none" },
+      });
+
+      tl.fromTo(afterWrapper, { xPercent: 100, x: 0 }, { xPercent: 0 }).fromTo(
+        afterImg,
+        { xPercent: -100, x: 0 },
+        { xPercent: 0 },
+        0
+      );
+    }, pinEl);
+
+    const timer = window.setTimeout(() => ScrollTrigger.refresh(), 250);
+
+    return () => {
+      window.clearTimeout(timer);
+      ctx.revert();
+    };
+  }, []);
+
   if (!currentPair) return null;
 
   function handlePrev() {
@@ -67,8 +201,9 @@ export function BeforeAfterSection() {
   return (
     <section
       id="results"
-      className="flex min-h-screen flex-col justify-center bg-[#010101] py-16 text-white lg:py-24"
+      className="min-h-screen bg-[#010101] py-16 text-white lg:py-24"
     >
+      {/* Part 1: Interactive Drag-and-Drop Before & After Comparison */}
       <div className="mx-auto w-full px-4 sm:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <TextReveal>
@@ -84,7 +219,7 @@ export function BeforeAfterSection() {
           </TextReveal>
         </div>
 
-        <div className="mx-auto mt-10 flex max-w-4xl flex-col items-center gap-6 md:flex-row md:justify-center md:gap-6">
+        <div className="mx-auto mt-10 flex max-w-4xl flex-col items-center gap-5 md:flex-row md:justify-center md:gap-6">
           <button
             type="button"
             onClick={handlePrev}
@@ -123,7 +258,6 @@ export function BeforeAfterSection() {
               }
             }}
           >
-            {/* After Layer (Full Base) */}
             <div className="pointer-events-none absolute inset-0 select-none">
               <SafeImage
                 src={currentPair.afterImageUrl}
@@ -133,7 +267,6 @@ export function BeforeAfterSection() {
               />
             </div>
 
-            {/* Before Layer (Clipped Left Side) */}
             <div
               className="pointer-events-none absolute inset-0 select-none overflow-hidden"
               style={{ clipPath: `inset(0 ${100 - sliderPercent}% 0 0)` }}
@@ -146,7 +279,6 @@ export function BeforeAfterSection() {
               />
             </div>
 
-            {/* Vertical Divider & Centered Handle */}
             <div
               className="pointer-events-none absolute inset-y-0 w-[2px] -translate-x-1/2 bg-white shadow-md"
               style={{ left: `${sliderPercent}%` }}
@@ -170,7 +302,7 @@ export function BeforeAfterSection() {
             <ChevronRight className="h-4 w-4" />
           </button>
 
-          {/* Mobile Arrow Controls Centered Below Image */}
+          {/* Mobile Arrow Controls */}
           <div className="flex items-center justify-center gap-3 md:hidden">
             <button
               type="button"
@@ -191,28 +323,47 @@ export function BeforeAfterSection() {
           </div>
         </div>
 
-        {/* Clickable Image Switcher (First Image / Second Image) */}
-        {pairs.length > 1 && (
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-            {pairs.map((pair, idx) => {
-              const active = idx === pairIndex;
-              return (
-                <button
-                  key={pair.id}
-                  type="button"
-                  onClick={() => setPairIndex(idx)}
-                  className={`rounded-[4px] border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
-                    active
-                      ? "border-[#FD5303] bg-[#FD5303]/15 text-[#FD5303]"
-                      : "border-[#222222] bg-[#1B1B1B] text-[#AAAAAA] hover:text-white"
-                  }`}
-                >
-                  0{idx + 1}
-                </button>
-              );
-            })}
+        {/* Part 2: Two Side-by-Side Vertical Scroll-Reveal Components */}
+        <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-2 lg:mt-16">
+          {beforeAfter.scrollCards.slice(0, 2).map((card) => (
+            <ScrollRevealBeforeAfterCard key={card.id} pair={card} />
+          ))}
+        </div>
+      </div>
+
+      {/* Part 3: Full-Width Horizontal GSAP ScrollTrigger Comparison */}
+      <div className="mt-14 lg:mt-16">
+        <div className="px-4 pb-6 text-center sm:px-8">
+          <h3 className="font-mono text-[15px] font-normal uppercase tracking-[0.26px] text-[#AAAAAA]">
+            {beforeAfter.fullWidthComparison.heading}
+          </h3>
+        </div>
+
+        <div ref={comparisonPinRef} className="w-full px-4 sm:px-8">
+          <div className="relative aspect-[16/9] max-h-[78vh] w-full overflow-hidden rounded-[22px] border border-[#222222] bg-[#1B1B1B]">
+            <div className="absolute inset-0 h-full w-full">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={beforeAfter.fullWidthComparison.beforeImageUrl}
+                alt="Before detailing"
+                className="h-full w-full object-cover"
+              />
+            </div>
+
+            <div
+              ref={afterWrapperRef}
+              className="absolute inset-0 h-full w-full overflow-hidden"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                ref={afterImgRef}
+                src={beforeAfter.fullWidthComparison.afterImageUrl}
+                alt="After detailing"
+                className="h-full w-full object-cover"
+              />
+            </div>
           </div>
-        )}
+        </div>
       </div>
     </section>
   );

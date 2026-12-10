@@ -23,7 +23,7 @@ export function TrustedTestimonialsSection() {
           </TextReveal>
 
           <TextReveal delay={140}>
-            <div className="flex items-center gap-4 rounded-[4px] border border-[#E5E5E5] bg-[#F8F8F8] px-5 py-3.5 text-[#010101] shadow-xs">
+            <div className="flex items-center gap-4 rounded-[4px] border border-[#D4D4D4] bg-[#F5F5F5] px-5 py-3.5 text-[#010101] shadow-xs">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white shadow-2xs">
                 <svg viewBox="0 0 24 24" className="h-6 w-6" aria-label="Google">
                   <path
@@ -59,7 +59,7 @@ export function TrustedTestimonialsSection() {
                     {socialProof.googleRating}
                   </span>
                 </div>
-                <div className="mt-1 text-xs font-medium text-[#666666]">
+                <div className="mt-1 text-xs font-medium text-[#222222]">
                   {trustedTestimonials.googleReviewsLabel} •{" "}
                   {trustedTestimonials.clientCountLabel}
                 </div>
@@ -68,11 +68,11 @@ export function TrustedTestimonialsSection() {
           </TextReveal>
         </div>
 
-        {/* Top 3 Car Image + Customer Feedback Cards (No car model names) */}
+        {/* Top 3 Cards: Image -> 1. Name -> 2. Their Services -> 3. Stars -> 4. Feedback */}
         <div className="mt-10 grid gap-5 md:grid-cols-3 lg:mt-12">
           {topThree.map((review, index) => (
             <TextReveal key={review.id} delay={index * 90}>
-              <article className="flex h-full flex-col overflow-hidden rounded-[4px] border border-[#E5E5E5] bg-[#F8F8F8]">
+              <article className="flex h-full flex-col overflow-hidden rounded-[6px] border border-[#D4D4D4] bg-[#F5F5F5]">
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#E5E5E5]">
                   <SafeImage
                     src={review.carImageUrl}
@@ -82,34 +82,31 @@ export function TrustedTestimonialsSection() {
                   />
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <div className="flex items-center gap-1">
-                      {Array.from({ length: review.rating }).map((_, i) => (
-                        <Star
-                          key={i}
-                          className="h-4 w-4 fill-[#F59E0B] text-[#F59E0B]"
-                        />
-                      ))}
-                    </div>
-                    <p className="mt-4 text-[16px] leading-[24px] text-[#010101]">
-                      {review.quote}
-                    </p>
+                <div className="flex flex-1 flex-col p-6">
+                  {/* 1. Name (High-contrast dark) */}
+                  <div className="text-[17px] font-semibold text-[#010101]">
+                    {review.author}
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-[#E5E5E5] pt-4">
-                    <div>
-                      <div className="text-sm font-medium text-[#FD5303]">
-                        {review.author}
-                      </div>
-                      <div className="text-xs text-[#666666]">
-                        {review.locationOrService}
-                      </div>
-                    </div>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#666666]">
-                      {trustedTestimonials.verifiedBadgeLabel}
-                    </span>
+                  {/* 2. Their Services */}
+                  <div className="mt-0.5 text-xs font-semibold text-[#C23B00]">
+                    {review.locationOrService}
                   </div>
+
+                  {/* 3. The Stars */}
+                  <div className="mt-3 flex items-center gap-1">
+                    {Array.from({ length: review.rating }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className="h-4 w-4 fill-[#F59E0B] text-[#F59E0B]"
+                      />
+                    ))}
+                  </div>
+
+                  {/* 4. The Feedback (High-contrast dark body) */}
+                  <p className="mt-3 text-[15px] font-normal leading-[23px] text-[#111111]">
+                    {review.quote}
+                  </p>
                 </div>
               </article>
             </TextReveal>
