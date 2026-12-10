@@ -27,7 +27,7 @@ export default function HomePage() {
             <AboutSection />
             <ServicesSection />
             <ProcessSection />
-            <ProblemCostSection />
+           
             <BeforeAfterSection />
             <RecentWorkSection />
             <ComparisonSection />

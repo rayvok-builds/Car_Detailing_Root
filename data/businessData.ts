@@ -196,6 +196,14 @@ export interface BusinessConfig {
   footer: {
     teamImageUrl: string;
     teamBadge: string;
+    visitHeading: string;
+    visitDescription: string;
+    hoursPrimaryLabel: string;
+    hoursPrimaryValue: string;
+    hoursSecondaryLabel: string;
+    hoursSecondaryValue: string;
+    googleMapsEmbedUrl: string;
+    brandSummary: string;
     navTitle: string;
     bookLinkLabel: string;
     utilitiesTitle: string;
@@ -711,7 +719,18 @@ export const businessData: BusinessConfig = {
     teamImageUrl:
       "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1000&q=80",
     teamBadge: "MOBILE & PRIVATE UNIT",
-    navTitle: "NAVIGATION",
+    visitHeading: "Visit Us",
+    visitDescription:
+      "Visit our private Manchester detailing unit or book our fully equipped mobile van straight to your Greater Manchester driveway.",
+    hoursPrimaryLabel: "Monday – Sunday",
+    hoursPrimaryValue: "7:30 AM – 10:00 PM",
+    hoursSecondaryLabel: "Service Options",
+    hoursSecondaryValue: "Mobile & Private Unit",
+    googleMapsEmbedUrl:
+      "https://maps.google.com/maps?q=Greater+Manchester,+UK&t=&z=11&ie=UTF8&iwloc=&output=embed",
+    brandSummary:
+      "Lux Detailing delivers safe mobile valeting, machine paint correction, and ceramic protection across Greater Manchester.",
+    navTitle: "QUICK LINKS",
     bookLinkLabel: "WhatsApp Quote",
     utilitiesTitle: "AREAS",
     utilityLinks: [

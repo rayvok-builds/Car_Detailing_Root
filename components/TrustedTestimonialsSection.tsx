@@ -89,7 +89,7 @@ export function TrustedTestimonialsSection() {
                   </div>
 
                   {/* 2. Their Services */}
-                  <div className="mt-0.5 text-xs font-semibold text-[#C23B00]">
+                  <div className="mt-0.5 text-xs font-semibold text-neutral-600">
                     {review.locationOrService}
                   </div>
 
@@ -112,6 +112,8 @@ export function TrustedTestimonialsSection() {
             </TextReveal>
           ))}
         </div>
+        {/** See all reviews button */}
+        
       </div>
     </section>
   );

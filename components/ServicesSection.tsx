@@ -136,9 +136,7 @@ export function ServicesSection() {
                           </span>
                           {service.title}
                         </h3>
-                        <p className="mt-4 text-[17px] font-normal leading-[24px] tracking-[0.26px] text-[#AAAAAA]">
-                          {service.shortDescription}
-                        </p>
+                       
                       </div>
 
                       {/* What's Included */}
