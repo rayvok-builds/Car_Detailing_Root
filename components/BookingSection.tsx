@@ -134,7 +134,7 @@ export function BookingSection() {
                   <CheckCircle2 className="h-5 w-5" />
                 </div>
                 <h3 className="mt-4 font-heading text-2xl font-normal text-white">
-                  Request Received.
+                  {bookingSection.successTitle}
                 </h3>
                 <p className="mt-2 max-w-md text-xs leading-relaxed text-[#AAAAAA] sm:text-sm">
                   Thanks, {fullName}. Our Manchester specialist team will review
@@ -148,14 +148,14 @@ export function BookingSection() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center rounded-[4px] bg-[#FD5303] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#E04802]"
                   >
-                    Send Details on WhatsApp
+                    {bookingSection.successWhatsappLabel}
                   </a>
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
                     className="inline-flex items-center justify-center rounded-[4px] border border-[#333333] px-4 py-2.5 text-xs font-medium text-[#AAAAAA] hover:text-white"
                   >
-                    Submit Another Request
+                    {bookingSection.successResetLabel}
                   </button>
                 </div>
               </div>
@@ -308,7 +308,7 @@ export function BookingSection() {
                   type="submit"
                   className="w-full rounded-[4px] bg-[#FD5303] py-3 text-xs font-medium text-white transition-colors hover:bg-[#E04802]"
                 >
-                  Submit
+                  {bookingSection.submitLabel}
                 </button>
               </form>
             )}

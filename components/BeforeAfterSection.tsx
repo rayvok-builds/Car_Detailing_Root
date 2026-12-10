@@ -67,9 +67,9 @@ export function BeforeAfterSection() {
   return (
     <section
       id="results"
-      className="flex min-h-screen flex-col justify-center bg-[#010101] py-20 text-white lg:py-24"
+      className="flex min-h-screen flex-col justify-center bg-[#010101] py-16 text-white lg:py-24"
     >
-      <div className="mx-auto w-full px-5 sm:px-8">
+      <div className="mx-auto w-full px-4 sm:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <TextReveal>
             <EyebrowTag label={beforeAfter.eyebrow} tone="dark" centered />
@@ -84,12 +84,12 @@ export function BeforeAfterSection() {
           </TextReveal>
         </div>
 
-        <div className="mx-auto mt-10 flex max-w-4xl items-center justify-center gap-3 sm:gap-6">
+        <div className="mx-auto mt-10 flex max-w-4xl flex-col items-center gap-6 md:flex-row md:justify-center md:gap-6">
           <button
             type="button"
             onClick={handlePrev}
             aria-label="Previous before and after comparison"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border border-[#222222] bg-[#1B1B1B] text-[#FD5303] transition-colors hover:border-[#FD5303]/60"
+            className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border border-[#222222] bg-[#1B1B1B] text-[#FD5303] transition-colors hover:border-[#FD5303]/60 md:flex"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -106,7 +106,7 @@ export function BeforeAfterSection() {
               setIsDragging(true);
               updateFromClientX(e.clientX);
             }}
-            className={`relative aspect-[16/10] w-full select-none overflow-hidden rounded-[4px] border border-[#222222] bg-[#1B1B1B] touch-none ${
+            className={`relative aspect-[4/4.2] w-full select-none overflow-hidden rounded-[6px] border border-[#222222] bg-[#1B1B1B] touch-none sm:aspect-[16/10] ${
               isDragging ? "cursor-grabbing" : "cursor-grab"
             }`}
             role="slider"
@@ -146,14 +146,6 @@ export function BeforeAfterSection() {
               />
             </div>
 
-            {/* Subtle Corner Labels */}
-            <span className="pointer-events-none absolute left-3 top-3 rounded-[3px] bg-[#010101]/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">
-              Before
-            </span>
-            <span className="pointer-events-none absolute right-3 top-3 rounded-[3px] bg-[#010101]/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">
-              After
-            </span>
-
             {/* Vertical Divider & Centered Handle */}
             <div
               className="pointer-events-none absolute inset-y-0 w-[2px] -translate-x-1/2 bg-white shadow-md"
@@ -173,15 +165,54 @@ export function BeforeAfterSection() {
             type="button"
             onClick={handleNext}
             aria-label="Next before and after comparison"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border border-[#222222] bg-[#1B1B1B] text-[#FD5303] transition-colors hover:border-[#FD5303]/60"
+            className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border border-[#222222] bg-[#1B1B1B] text-[#FD5303] transition-colors hover:border-[#FD5303]/60 md:flex"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
+
+          {/* Mobile Arrow Controls Centered Below Image */}
+          <div className="flex items-center justify-center gap-3 md:hidden">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous before and after comparison"
+              className="flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#222222] bg-[#1B1B1B] text-[#FD5303] transition-colors hover:border-[#FD5303]/60"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next before and after comparison"
+              className="flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#222222] bg-[#1B1B1B] text-[#FD5303] transition-colors hover:border-[#FD5303]/60"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
-        <div className="mt-4 text-center font-mono text-[11px] uppercase tracking-[0.1em] text-[#666666]">
-          {currentPair.label}
-        </div>
+        {/* Clickable Image Switcher (First Image / Second Image) */}
+        {pairs.length > 1 && (
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+            {pairs.map((pair, idx) => {
+              const active = idx === pairIndex;
+              return (
+                <button
+                  key={pair.id}
+                  type="button"
+                  onClick={() => setPairIndex(idx)}
+                  className={`rounded-[4px] border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
+                    active
+                      ? "border-[#FD5303] bg-[#FD5303]/15 text-[#FD5303]"
+                      : "border-[#222222] bg-[#1B1B1B] text-[#AAAAAA] hover:text-white"
+                  }`}
+                >
+                  0{idx + 1}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

@@ -1,7 +1,6 @@
 import { AboutSection } from "@/components/AboutSection";
 import { BeforeAfterSection } from "@/components/BeforeAfterSection";
 import { BookingSection } from "@/components/BookingSection";
-import { ComparisonSection } from "@/components/ComparisonSection";
 import { FaqSection } from "@/components/FaqSection";
 import { FinalCtaFooter } from "@/components/FinalCtaFooter";
 import { Hero } from "@/components/Hero";
@@ -27,7 +26,6 @@ export default function HomePage() {
             <ProcessSection />
             <BeforeAfterSection />
             <RecentWorkSection />
-            <ComparisonSection />
             <FaqSection />
             <BookingSection />
           </main>

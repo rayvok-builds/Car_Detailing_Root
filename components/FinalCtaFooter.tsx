@@ -4,7 +4,13 @@ import { buildTelHref, buildWhatsAppHref } from "@/lib/links";
 import { BrandLogo } from "./BrandElements";
 import { SafeImage } from "./SafeImage";
 
-function ManchesterMapPreview() {
+function ManchesterMapPreview({
+  labels,
+  brandName,
+}: {
+  labels: [string, string, string];
+  brandName: string;
+}) {
   return (
     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[3px] bg-[#E5E5E5]">
       <svg
@@ -39,7 +45,7 @@ function ManchesterMapPreview() {
           fontFamily="monospace"
           letterSpacing="1"
         >
-          SALFORD
+          {labels[0]}
         </text>
         <text
           x="198"
@@ -49,7 +55,7 @@ function ManchesterMapPreview() {
           fontFamily="monospace"
           letterSpacing="1"
         >
-          ANCOATS
+          {labels[1]}
         </text>
         <text
           x="32"
@@ -59,7 +65,7 @@ function ManchesterMapPreview() {
           fontFamily="monospace"
           letterSpacing="1"
         >
-          DEANSGATE
+          {labels[2]}
         </text>
       </svg>
 
@@ -69,7 +75,7 @@ function ManchesterMapPreview() {
           <MapPin className="h-3.5 w-3.5" />
         </div>
         <span className="mt-1 inline-block rounded-[2px] bg-white/90 px-1.5 py-0.5 text-[9px] font-semibold text-[#010101] shadow-xs">
-          {businessData.brand.name}
+          {brandName}
         </span>
       </div>
     </div>
@@ -77,7 +83,7 @@ function ManchesterMapPreview() {
 }
 
 export function FinalCtaFooter() {
-  const { contact, footer, navLinks } = businessData;
+  const { brand, contact, footer, navbar } = businessData;
   const telHref = buildTelHref(contact.phoneRaw);
   const whatsappHref = buildWhatsAppHref(
     contact.whatsappNumber,
@@ -117,7 +123,7 @@ export function FinalCtaFooter() {
                     {footer.navTitle}
                   </div>
                   <ul className="mt-3 space-y-2">
-                    {[...navLinks, { label: "Book", href: "#quote-form" }].map(
+                    {[...navbar.links, { label: footer.bookLinkLabel, href: "#quote-form" }].map(
                       (link) => (
                         <li key={link.label}>
                           <a
@@ -211,7 +217,10 @@ export function FinalCtaFooter() {
           {/* Right: Map Card + Brand Card */}
           <div className="flex flex-col gap-4 lg:col-span-3">
             <div className="rounded-[4px] border border-[#222222] bg-[#1B1B1B] p-4">
-              <ManchesterMapPreview />
+              <ManchesterMapPreview
+                labels={footer.mapLabels}
+                brandName={brand.name}
+              />
               <div className="mt-3">
                 <div className="text-xs font-medium text-white">
                   {footer.shopTitle}

@@ -33,7 +33,7 @@ export function ComparisonSection() {
           <div className="grid grid-cols-3">
             {/* Header Row */}
             <div className="flex items-center justify-center bg-[#DFDFDF] px-4 py-4 text-center text-xs font-medium text-[#010101] sm:text-sm">
-              Features
+              {comparison.featuresColumnLabel}
             </div>
             <div className="flex items-center justify-center bg-[#010101] px-4 py-4 text-center">
               <BrandLogo size="sm" />

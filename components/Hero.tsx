@@ -1,24 +1,47 @@
-import { MapPin } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { MapPin, PhoneCall } from "lucide-react";
 import { businessData } from "@/data/businessData";
+import { buildTelHref } from "@/lib/links";
 import { CtaButton, GoogleBadge } from "./BrandElements";
 import { SafeImage } from "./SafeImage";
 import { TextReveal } from "./TextReveal";
 
 export function Hero() {
-  const { hero } = businessData;
+  const { contact, hero } = businessData;
+  const [videoFailed, setVideoFailed] = useState(false);
+  const telHref = buildTelHref(contact.phoneRaw);
+
+  const showVideo = Boolean(hero.heroVideoUrl) && !videoFailed;
 
   return (
     <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-[#010101]">
-      {/* Background Hero Photography with Load Zoom-Out Effect */}
+      {/* Background Video (with Fallback Image + Load Zoom-Out Effect) */}
       <div className="hero-zoom-out absolute inset-0">
-        <SafeImage
-          src={hero.heroImageUrl}
-          alt={hero.headline}
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
+        {showVideo ? (
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster={hero.heroImageUrl}
+            onError={() => setVideoFailed(true)}
+            className="h-full w-full object-cover object-center"
+          >
+            <source src={hero.heroVideoUrl} type="video/mp4" />
+          </video>
+        ) : (
+          <SafeImage
+            src={hero.heroImageUrl}
+            alt={hero.headline}
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        )}
       </div>
+
       <div
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#010101]/90 via-[#010101]/35 to-[#010101]/45"
         aria-hidden="true"
@@ -28,7 +51,7 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      {/* Bottom Foreground Content sized to fit cleanly inside 100svh viewport */}
+      {/* Bottom Foreground Content */}
       <div className="relative z-10 mx-auto w-full px-4 pb-6 pt-24 sm:px-8 sm:pb-10 sm:pt-28">
         <div className="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-end lg:gap-8">
           <div className="max-w-4xl">
@@ -48,14 +71,23 @@ export function Hero() {
             </TextReveal>
 
             <TextReveal immediate delay={280} className="mt-5 sm:mt-6">
-              <CtaButton label={hero.primaryCtaLabel} href="#services" />
+              <div className="flex items-center gap-3">
+                <CtaButton label={hero.primaryCtaLabel} href="#services" />
+                <a
+                  href={telHref}
+                  aria-label={`Call ${contact.phoneDisplay}`}
+                  className="flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-[4px] bg-white text-[#FD5303] shadow-sm transition-colors hover:bg-[#F5F5F5]"
+                >
+                  <PhoneCall className="h-5 w-5" strokeWidth={2.2} />
+                </a>
+              </div>
             </TextReveal>
           </div>
 
           <TextReveal
             immediate
             delay={340}
-            className="w-full hidden md:block max-w-[300px] self-start sm:w-auto lg:self-end"
+            className="w-full max-w-[300px] self-start sm:w-auto lg:self-end"
           >
             <GoogleBadge size="lg" />
           </TextReveal>

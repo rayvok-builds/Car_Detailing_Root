@@ -219,7 +219,7 @@ export function GoogleBadge({ size = "lg" }: { size?: "md" | "lg" }) {
               isLg ? "text-xs sm:text-[13px]" : "text-[11px]"
             }`}
           >
-            Based on {socialProof.reviewCount}+ Car Owners
+            {socialProof.reviewsBasisPrefix} {socialProof.reviewCount}+ Car Owners
           </div>
         </div>
       </div>

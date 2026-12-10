@@ -1,7 +1,87 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { businessData } from "@/data/businessData";
 import { EyebrowTag, SectionHeading } from "./BrandElements";
 import { SafeImage } from "./SafeImage";
 import { TextReveal } from "./TextReveal";
+
+function ParallaxWorkCard({
+  src,
+  alt,
+  aspectClass,
+  sizes,
+  speed = 28,
+}: {
+  src: string;
+  alt: string;
+  aspectClass: string;
+  sizes: string;
+  speed?: number;
+}) {
+  const frameRef = useRef<HTMLDivElement | null>(null);
+  const innerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    let rafId = 0;
+
+    function updateParallax() {
+      const frame = frameRef.current;
+      const inner = innerRef.current;
+      if (!frame || !inner) return;
+
+      const rect = frame.getBoundingClientRect();
+      const viewportHeight = window.innerHeight || 1;
+      const elementCenter = rect.top + rect.height / 2;
+      const viewportCenter = viewportHeight / 2;
+      const normalized = Math.max(
+        -1,
+        Math.min(1, (viewportCenter - elementCenter) / viewportHeight)
+      );
+      const offsetY = normalized * speed;
+      inner.style.transform = `translate3d(0, ${offsetY.toFixed(2)}px, 0)`;
+    }
+
+    function onScroll() {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(updateParallax);
+    }
+
+    updateParallax();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [speed]);
+
+  return (
+    <div
+      ref={frameRef}
+      className={`relative ${aspectClass} overflow-hidden rounded-[16px] border border-[#222222] bg-[#1B1B1B]`}
+    >
+      <div
+        ref={innerRef}
+        className="relative -top-[10%] h-[120%] w-full will-change-transform"
+      >
+        <SafeImage
+          src={src}
+          alt={alt}
+          sizes={sizes}
+          className="object-cover"
+        />
+      </div>
+    </div>
+  );
+}
 
 export function RecentWorkSection() {
   const { recentWork } = businessData;
@@ -29,15 +109,14 @@ export function RecentWorkSection() {
           <div className="grid items-start gap-8 md:grid-cols-12">
             {tallLeft && (
               <div className="md:col-span-4">
-                <div className="relative aspect-[3/4] overflow-hidden rounded-[4px] border border-[#222222] bg-[#1B1B1B]">
-                  <SafeImage
-                    src={tallLeft.imageUrl}
-                    alt={tallLeft.title}
-                    sizes="(max-width: 768px) 100vw, 380px"
-                    className="object-cover transition-transform duration-500 hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="mt-2.5 text-xs font-normal text-[#E5E5E5]">
+                <ParallaxWorkCard
+                  src={tallLeft.imageUrl}
+                  alt={tallLeft.title}
+                  aspectClass="aspect-[3/4]"
+                  sizes="(max-width: 768px) 100vw, 380px"
+                  speed={34}
+                />
+                <div className="mt-3 text-sm font-normal text-[#E5E5E5]">
                   {tallLeft.title}
                 </div>
               </div>
@@ -45,17 +124,16 @@ export function RecentWorkSection() {
 
             {wideRight && (
               <div className="md:col-span-6 md:col-start-7">
-                <div className="mb-2.5 text-xs font-normal text-[#E5E5E5]">
+                <div className="mb-3 text-sm font-normal text-[#E5E5E5]">
                   {wideRight.title}
                 </div>
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] border border-[#222222] bg-[#1B1B1B]">
-                  <SafeImage
-                    src={wideRight.imageUrl}
-                    alt={wideRight.title}
-                    sizes="(max-width: 768px) 100vw, 560px"
-                    className="object-cover transition-transform duration-500 hover:scale-[1.03]"
-                  />
-                </div>
+                <ParallaxWorkCard
+                  src={wideRight.imageUrl}
+                  alt={wideRight.title}
+                  aspectClass="aspect-[16/10]"
+                  sizes="(max-width: 768px) 100vw, 560px"
+                  speed={26}
+                />
               </div>
             )}
           </div>
@@ -63,15 +141,14 @@ export function RecentWorkSection() {
           {/* Row 2: Centered Wide */}
           {centerWide && (
             <div className="mx-auto max-w-xl">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] border border-[#222222] bg-[#1B1B1B]">
-                <SafeImage
-                  src={centerWide.imageUrl}
-                  alt={centerWide.title}
-                  sizes="(max-width: 768px) 100vw, 576px"
-                  className="object-cover transition-transform duration-500 hover:scale-[1.03]"
-                />
-              </div>
-              <div className="mt-2.5 text-xs font-normal text-[#E5E5E5]">
+              <ParallaxWorkCard
+                src={centerWide.imageUrl}
+                alt={centerWide.title}
+                aspectClass="aspect-[16/10]"
+                sizes="(max-width: 768px) 100vw, 576px"
+                speed={32}
+              />
+              <div className="mt-3 text-sm font-normal text-[#E5E5E5]">
                 {centerWide.title}
               </div>
             </div>
@@ -81,15 +158,14 @@ export function RecentWorkSection() {
           <div className="grid items-end gap-8 md:grid-cols-12">
             {bottomLeft && (
               <div className="md:col-span-5">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] border border-[#222222] bg-[#1B1B1B]">
-                  <SafeImage
-                    src={bottomLeft.imageUrl}
-                    alt={bottomLeft.title}
-                    sizes="(max-width: 768px) 100vw, 480px"
-                    className="object-cover transition-transform duration-500 hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="mt-2.5 text-xs font-normal text-[#E5E5E5]">
+                <ParallaxWorkCard
+                  src={bottomLeft.imageUrl}
+                  alt={bottomLeft.title}
+                  aspectClass="aspect-[16/10]"
+                  sizes="(max-width: 768px) 100vw, 480px"
+                  speed={28}
+                />
+                <div className="mt-3 text-sm font-normal text-[#E5E5E5]">
                   {bottomLeft.title}
                 </div>
               </div>
@@ -97,17 +173,16 @@ export function RecentWorkSection() {
 
             {bottomRight && (
               <div className="md:col-span-5 md:col-start-8">
-                <div className="mb-2.5 text-xs font-normal text-[#E5E5E5]">
+                <div className="mb-3 text-sm font-normal text-[#E5E5E5]">
                   {bottomRight.title}
                 </div>
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] border border-[#222222] bg-[#1B1B1B]">
-                  <SafeImage
-                    src={bottomRight.imageUrl}
-                    alt={bottomRight.title}
-                    sizes="(max-width: 768px) 100vw, 480px"
-                    className="object-cover transition-transform duration-500 hover:scale-[1.03]"
-                  />
-                </div>
+                <ParallaxWorkCard
+                  src={bottomRight.imageUrl}
+                  alt={bottomRight.title}
+                  aspectClass="aspect-[16/10]"
+                  sizes="(max-width: 768px) 100vw, 480px"
+                  speed={36}
+                />
               </div>
             )}
           </div>

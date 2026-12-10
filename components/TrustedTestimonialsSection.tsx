@@ -60,7 +60,8 @@ export function TrustedTestimonialsSection() {
                   </span>
                 </div>
                 <div className="mt-1 text-xs font-medium text-[#666666]">
-                  Google Reviews • {trustedTestimonials.clientCountLabel}
+                  {trustedTestimonials.googleReviewsLabel} •{" "}
+                  {trustedTestimonials.clientCountLabel}
                 </div>
               </div>
             </div>
@@ -106,7 +107,7 @@ export function TrustedTestimonialsSection() {
                       </div>
                     </div>
                     <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#666666]">
-                      Google Verified
+                      {trustedTestimonials.verifiedBadgeLabel}
                     </span>
                   </div>
                 </div>
