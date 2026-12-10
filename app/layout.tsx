@@ -14,8 +14,8 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   const accentVars = {
-    "--accent": businessData.brand.accentColor,
-    "--accent-hover": businessData.brand.accentHoverColor,
+    "--accent": "#FD5303",
+    "--accent-hover": "#E04802",
   } as CSSProperties;
 
   return (
@@ -29,11 +29,11 @@ export default function RootLayout({
         />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@300;400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-white text-[#0F172A] antialiased">
+      <body className="min-h-screen bg-[#010101] font-sans text-[#FFFFFF] antialiased selection:bg-[#FD5303] selection:text-white">
         {children}
       </body>
     </html>

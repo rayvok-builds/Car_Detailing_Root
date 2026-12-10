@@ -1,57 +1,54 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import { businessData } from "@/data/businessData";
+import { EyebrowTag, SectionHeading } from "./BrandElements";
+import { TextReveal } from "./TextReveal";
 
 export function FaqSection() {
-  const { faqItems, brand } = businessData;
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const { faqSection, faqItems } = businessData;
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section
-      id="faq"
-      className="scroll-mt-20 border-t border-slate-200 bg-[#F8FAFC] py-16 md:py-20"
-    >
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
-            {brand.name} · {brand.city}
-          </p>
-          <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
-            Frequently Asked Questions
-          </h2>
+    <section id="faq" className="bg-[#E5E5E5] py-20 text-[#010101] lg:py-28">
+      <div className="mx-auto px-5 sm:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <TextReveal>
+            <EyebrowTag label={faqSection.eyebrow} tone="light" centered />
+          </TextReveal>
+          <TextReveal delay={80} className="mt-3">
+            <SectionHeading tone="light">{faqSection.heading}</SectionHeading>
+          </TextReveal>
         </div>
 
-        <div className="mt-10 space-y-3">
-          {faqItems.map((item, index) => {
-            const isOpen = openIndex === index;
+        {/* 2-Column Accordion Grid */}
+        <div className="mx-auto mt-12 grid max-w-4xl gap-x-10 md:grid-cols-2">
+          {faqItems.map((item, idx) => {
+            const isOpen = openIndex === idx;
             return (
-              <div
-                key={item.question}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white"
-              >
+              <div key={item.question} className="border-b border-[#CCCCCC]">
                 <button
                   type="button"
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-slate-50 sm:px-6"
+                  className="flex w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-[#FD5303]"
                 >
-                  <span className="font-heading text-base font-bold text-[#0F172A] sm:text-lg">
+                  <span className="text-xs font-medium text-[#010101] sm:text-[13px]">
                     {item.question}
                   </span>
-                  <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-[var(--accent)]" : ""
-                    }`}
-                  />
+                  <span className="shrink-0 text-[#FD5303]">
+                    {isOpen ? (
+                      <Minus className="h-3.5 w-3.5" />
+                    ) : (
+                      <Plus className="h-3.5 w-3.5" />
+                    )}
+                  </span>
                 </button>
                 {isOpen && (
-                  <div className="border-t border-slate-100 px-5 py-4 sm:px-6">
-                    <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-                      {item.shortAnswer}
-                    </p>
-                  </div>
+                  <p className="pb-4 pr-6 text-xs leading-relaxed text-[#666666]">
+                    {item.shortAnswer}
+                  </p>
                 )}
               </div>
             );

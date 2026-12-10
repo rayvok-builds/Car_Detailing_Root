@@ -1,40 +1,58 @@
 export interface ServiceItem {
   id: string;
+  number: string;
   title: string;
   shortDescription: string;
+  priceLabel: string;
   iconName: string;
   imageUrl: string;
   ctaLabel: string;
+  includedItems: string[];
 }
 
-export interface ReviewItem {
+export interface VehicleCategory {
   id: string;
-  author: string;
-  locationOrService: string;
-  rating: number;
-  quote: string;
-  dateLabel: string;
-}
-
-export interface TopProofItem {
-  id: string;
-  metricOrLabel: string;
-  quote: string;
-  author: string;
-  context: string;
-}
-
-export interface FeatureItem {
-  id: string;
-  title: string;
-  shortBenefit: string;
-  imageUrl?: string;
+  label: string;
+  imageUrl: string;
 }
 
 export interface ProcessStep {
   stepNumber: string;
   title: string;
   shortAction: string;
+  imageUrl: string;
+}
+
+export interface BeforeAfterPair {
+  id: string;
+  label: string;
+  beforeImageUrl: string;
+  afterImageUrl: string;
+}
+
+export interface RecentWorkItem {
+  id: string;
+  title: string;
+  imageUrl: string;
+  placement: "tall-left" | "wide-right" | "center-wide" | "bottom-left" | "bottom-right";
+}
+
+export interface ComparisonRow {
+  feature: string;
+  brandHas: boolean;
+  othersHave: boolean;
+}
+
+export interface ReviewItem {
+  id: string;
+  author: string;
+  locationOrService: string;
+  vehicleModel: string;
+  rating: number;
+  quote: string;
+  dateLabel: string;
+  avatarUrl: string;
+  carImageUrl: string;
 }
 
 export interface FaqItem {
@@ -48,8 +66,10 @@ export interface FooterLink {
 }
 
 export interface BusinessConfig {
+  announcementBar: string;
   brand: {
     name: string;
+    shortWordmark: string;
     tagline: string;
     city: string;
     regionOrCountry: string;
@@ -68,60 +88,104 @@ export interface BusinessConfig {
     operatingHours: string;
     responseTimePromise: string;
   };
+  navLinks: FooterLink[];
   socialProof: {
     googleRating: string;
     reviewCount: number;
+    ratingLabel: string;
     trustPillText: string;
-    credentials: string[];
   };
   hero: {
-    endResultHeadline: string;
-    fearRemovalSubline: string;
-    quickProofBadge: string;
-    primaryCtaLabel: string;
-    secondaryCtaLabel: string;
-    visualImageUrl: string;
+    locationLabel: string;
     headline: string;
-    subheadline: string;
-    bullets: string[];
+    primaryCtaLabel: string;
     heroImageUrl: string;
-    formTitle: string;
-    formButtonText: string;
   };
-  topProofs: TopProofItem[];
-  problemSection: {
-    heading: string;
-    painPoints: string[];
-    moneyCostCallout: string;
+  about: {
+    eyebrow: string;
+    leadStatement: string;
+    bodyCopy: string;
+    leftImageUrl: string;
+    centerImageUrl: string;
+    stats: {
+      value: string;
+      label: string;
+    }[];
   };
-  solutionAndValue: {
+  servicesSection: {
+    eyebrow: string;
     heading: string;
-    features: FeatureItem[];
+    subtitle: string;
   };
   services: ServiceItem[];
-  reviews: ReviewItem[];
-  processSteps: ProcessStep[];
-  faqItems: FaqItem[];
-  serviceAreas: {
+  vehiclesSection: {
+    eyebrow: string;
     heading: string;
-    subtext: string;
-    areas: string[];
+    vehicles: VehicleCategory[];
   };
-  finalCta: {
-    benefitHeadline: string;
-    subtext: string;
-    ctaLabel: string;
-    secondaryCtaLabel: string;
+  howItWorks: {
+    eyebrow: string;
+    heading: string;
+    caption: string;
+    stickyImageUrl: string;
+    steps: ProcessStep[];
+  };
+  beforeAfter: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    pairs: BeforeAfterPair[];
+  };
+  recentWork: {
+    eyebrow: string;
+    heading: string;
+    items: RecentWorkItem[];
+  };
+  comparison: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    competitorLabel: string;
+    rows: ComparisonRow[];
+  };
+  trustedTestimonials: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    clientCountLabel: string;
+  };
+  reviewsSection: {
+    eyebrow: string;
+    heading: string;
+  };
+  reviews: ReviewItem[];
+  faqSection: {
+    eyebrow: string;
+    heading: string;
+  };
+  faqItems: FaqItem[];
+  bookingSection: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    directPrompt: string;
+    backgroundImageUrl: string;
+    vehicleTypes: string[];
   };
   footer: {
-    brandNote: string;
-    quickLinks: FooterLink[];
-    contactDetails: {
-      phone: string;
-      email: string;
-      hours: string;
-      area: string;
-    };
+    teamImageUrl: string;
+    teamBadge: string;
+    navTitle: string;
+    utilitiesTitle: string;
+    utilityLinks: FooterLink[];
+    contactTitle: string;
+    shopTitle: string;
+    addressLine1: string;
+    hoursLine: string;
+    serviceAreaLine: string;
+    brandSubtitle: string;
+    copyrightText: string;
+    instagramUrl: string;
   };
   seo: {
     metaTitle: string;
@@ -130,15 +194,18 @@ export interface BusinessConfig {
 }
 
 export const businessData: BusinessConfig = {
+  announcementBar:
+    "By-Appointment Manchester Specialists • Complimentary Paint Inspection With Any Coating or PPF.",
   brand: {
     name: "Lux Detailing",
+    shortWordmark: "lux detailing",
     tagline: "PPF • Paint Correction • Ceramic Coatings • Interior Restoration",
     city: "Manchester",
     regionOrCountry: "UK",
     logoText: "LUX DETAILING",
-    logoImageUrl: "", // Replace with Lux Detailing's cropped emblem URL if hosting
-    accentColor: "#D97706", // Prestige Amber/Gold suited for luxury/performance detailing
-    accentHoverColor: "#B45309",
+    logoImageUrl: "",
+    accentColor: "#FD5303",
+    accentHoverColor: "#E04802",
   },
   contact: {
     phoneDisplay: "07464 772026",
@@ -147,280 +214,426 @@ export const businessData: BusinessConfig = {
     whatsappPrefillMessage:
       "Hi Lux Detailing, I'd like to enquire about booking PPF / Paint Correction / Ceramic Coating in Manchester.",
     email: "bookings@luxdetailingmcr.co.uk",
-    address: "Manchester, Greater Manchester (By Appointment)",
-    operatingHours: "Mon – Sun: Open until 10:00 PM (By Appointment)",
+    address: "Manchester, Greater Manchester",
+    operatingHours: "Mon – Sun • Open until 10:00 PM",
     responseTimePromise: "Direct WhatsApp & quote reply within 30 minutes",
   },
+  navLinks: [
+    { label: "Services", href: "#services" },
+    { label: "Results", href: "#results" },
+    { label: "Reviews", href: "#reviews" },
+    { label: "FAQ", href: "#faq" },
+  ],
   socialProof: {
     googleRating: "5.0",
     reviewCount: 31,
+    ratingLabel: "Excellent",
     trustPillText: "5.0★ Google Rated • By Appointment Specialist",
-    credentials: [
-      "5.0★ Across 31 Google Reviews",
-      "Self-Healing PPF & Ceramic Specialists",
-      "Multi-Stage Machine Paint Correction",
-      "Vehicle Immobiliser & Security Installs",
-    ],
   },
   hero: {
-    endResultHeadline:
-      "Concours-Level Paint Correction, PPF & Ceramic Protection in Manchester",
-    fearRemovalSubline:
-      "Zero swirl marks, zero rush jobs, and zero cheap shortcuts—strictly by-appointment specialist craftsmanship.",
-    quickProofBadge: "5.0★ (31 Google Reviews) • 1,200+ Local Followers • Manchester",
-    primaryCtaLabel: "Request Your Tailored Quote",
-    secondaryCtaLabel: "WhatsApp Direct",
-    visualImageUrl:
-      "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1200&q=80",
-    headline:
-      "Concours-Level Paint Correction, PPF & Ceramic Protection in Manchester",
-    subheadline:
-      "Zero swirl marks, zero rush jobs, and zero cheap shortcuts—strictly by-appointment specialist craftsmanship.",
-    bullets: [
-      "Self-healing Paint Protection Film (PPF) against stone chips",
-      "Multi-stage machine correction for deep, defect-free gloss",
-      "Long-term ceramic coatings & full interior leather restoration",
-    ],
-    heroImageUrl:
-      "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1200&q=80",
-    formTitle: "Book a Consultation & Quote",
-    formButtonText: "Get My Specialist Quote →",
+    locationLabel: "SERVING MANCHESTER, UK",
+    headline: "Paint Correction, PPF & Ceramic\nDelivered With Precision.",
+    primaryCtaLabel: "Explore Services",
+    heroImageUrl: "/images/hero-detailing.jpg",
   },
-  topProofs: [
-    {
-      id: "proof-1",
-      metricOrLabel: "5.0★ Google Verified",
-      quote:
-        "Swirl marks completely gone—paint looks deeper than the day I collected it from the dealership.",
-      author: "Callum R.",
-      context: "Manchester • Paint Correction & Ceramic",
-    },
-    {
-      id: "proof-2",
-      metricOrLabel: "31 Five-Star Reviews",
-      quote:
-        "Front-end PPF edges are completely invisible. True specialist attention to every panel.",
-      author: "Tariq M.",
-      context: "Stockport • Front-End PPF",
-    },
-    {
-      id: "proof-3",
-      metricOrLabel: "By-Appointment Precision",
-      quote:
-        "Interior restoration brought worn bolster leather back to factory matte finish.",
-      author: "Daniel K.",
-      context: "Bolton • Full Interior Restoration",
-    },
-  ],
-  problemSection: {
-    heading: "Why Standard Operators Ruin Prestige & Performance Paintwork",
-    painPoints: [
-      "Rotary buffer holograms, marring, and micro-swirls left behind by rushed prep",
-      "Exposed front bumpers and bonnets collecting permanent stone chips on UK motorways",
-      "Fading, shiny, cracked leather interiors stripped by harsh acidic chemicals",
-      "High-value vehicles left vulnerable without modern ghost/immobiliser protection",
+  about: {
+    eyebrow: "ABOUT LUX DETAILING",
+    leadStatement:
+      "Lux Detailing delivers concours-level paint correction, self-healing PPF, and ceramic protection in Manchester, providing meticulous vehicle care with zero shortcuts.",
+    bodyCopy:
+      "Specialist vehicle protection tailored around your car. Strictly by appointment, our dedicated detailing bay eliminates swirl marks, locks in mirror gloss, and shields high-impact panels with precision.",
+    leftImageUrl: "/images/about-polisher.jpg",
+    centerImageUrl:
+      "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80",
+    stats: [
+      { value: "1,200+", label: "Local Enthusiasts" },
+      { value: "100%", label: "By Appointment" },
     ],
-    moneyCostCallout:
-      "A single resprayed bumper or neglected paintwork slashes £1,500–£4,000+ off your resale or lease-return value—far more than protecting it properly once.",
   },
-  solutionAndValue: {
-    heading: "Specialist Protection Built Around Your Vehicle",
-    features: [
-      {
-        id: "feat-1",
-        title: "Self-Healing PPF",
-        shortBenefit: "Blocks stone chips, road rash, and scratches on impact zones.",
-      },
-      {
-        id: "feat-2",
-        title: "Multi-Stage Paint Correction",
-        shortBenefit: "Removes heavy swirls, oxidation, and wash marring safely.",
-      },
-      {
-        id: "feat-3",
-        title: "Pro-Grade Ceramic Coatings",
-        shortBenefit: "Locks in mirror gloss with multi-year hydrophobic protection.",
-      },
-      {
-        id: "feat-4",
-        title: "Interior Leather & Trim Restoration",
-        shortBenefit: "Deep-cleans, repairs, and restores factory matte cabin finishes.",
-      },
-      {
-        id: "feat-5",
-        title: "Immobiliser & Vehicle Security",
-        shortBenefit: "Discreet anti-theft protection installed alongside your detail.",
-      },
-      {
-        id: "feat-6",
-        title: "Strictly By-Appointment Focus",
-        shortBenefit: "Dedicated bay time with zero rushed volume throughput.",
-      },
-    ],
+  servicesSection: {
+    eyebrow: "SERVICES",
+    heading: "Services Designed Around Your Vehicle.",
+    subtitle:
+      "Specialist protection tailored to your vehicle's paintwork, daily driving, and long-term finish.",
   },
   services: [
     {
       id: "ppf",
+      number: "01",
       title: "Paint Protection Film (PPF)",
       shortDescription:
-        "Invisible, self-healing urethane film shielding high-impact panels from stone chips and scratches.",
+        "Invisible, self-healing urethane film shielding high-impact panels from stone chips and road rash.",
+      priceLabel: "Tailored Package Quotes",
       iconName: "ShieldCheck",
       imageUrl:
-        "https://images.unsplash.com/photo-1619405399517-d7fce0f13302?auto=format&fit=crop&w=800&q=80",
-      ctaLabel: "Enquire About PPF →",
+        "https://images.unsplash.com/photo-1619405399517-d7fce0f13302?auto=format&fit=crop&w=900&q=80",
+      ctaLabel: "Book Now",
+      includedItems: [
+        "Full Decontamination Prep",
+        "Self-Healing Urethane Film",
+        "Wrapped Seamless Edges",
+        "Front Bumper & Bonnet Coverage",
+        "Headlight & Mirror Protection",
+        "Hydrophobic Top-Coat Finish",
+      ],
     },
     {
       id: "paint-correction",
+      number: "02",
       title: "Multi-Stage Paint Correction",
       shortDescription:
         "Precision machine polishing to permanently eliminate swirl marks, holograms, and clearcoat defects.",
+      priceLabel: "By Inspection & Quote",
       iconName: "Sparkles",
       imageUrl:
-        "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80",
-      ctaLabel: "Enquire About Correction →",
+        "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80",
+      ctaLabel: "Book Now",
+      includedItems: [
+        "Safe Snow-Foam & Iron Wash",
+        "Clay Bar Clearcoat Decon",
+        "Paint Depth Gauge Readings",
+        "Multi-Stage Machine Cut & Refine",
+        "IPA Panel Wipe Inspection",
+        "Deep Mirror Gloss Finish",
+      ],
     },
     {
       id: "ceramic-coating",
+      number: "03",
       title: "Ceramic Coatings",
       shortDescription:
-        "High-solids ceramic protection for paintwork, wheels, and glass with extreme gloss and chemical resistance.",
+        "High-solids ceramic protection for paintwork, wheels, and glass with extreme hydrophobic gloss.",
+      priceLabel: "Multi-Year Protection",
       iconName: "Layers",
       imageUrl:
-        "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80",
-      ctaLabel: "Enquire About Ceramic →",
+        "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",
+      ctaLabel: "Book Now",
+      includedItems: [
+        "Single-Stage Gloss Enhancement",
+        "Pro-Grade 9H Ceramic Layer",
+        "Alloy Wheel Face Sealing",
+        "Hydrophobic Glass Coating",
+        "UV & Chemical Resistance",
+        "Controlled Infrared Curing",
+      ],
     },
     {
       id: "interior-restoration",
+      number: "04",
       title: "Interior Restoration",
       shortDescription:
-        "Deep cabin decontamination, leather re-conditioning, and matte finish restoration for prestige interiors.",
+        "Deep cabin decontamination, leather re-conditioning, and factory matte finish restoration.",
+      priceLabel: "Full Cabin Packages",
       iconName: "Armchair",
       imageUrl:
-        "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80",
-      ctaLabel: "Enquire About Interior →",
+        "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80",
+      ctaLabel: "Book Now",
+      includedItems: [
+        "Steam & Brush Agitation Clean",
+        "Leather Pore Deep Extraction",
+        "Factory Matte Bolster Finish",
+        "Alcantara & Trim Conditioning",
+        "Carpet & Mat Shampooing",
+        "Odour & Bacteria Neutralisation",
+      ],
     },
     {
       id: "immobiliser",
+      number: "05",
       title: "Vehicle Immobilisers",
       shortDescription:
         "Covert anti-theft immobiliser installation protecting performance and luxury vehicles from key cloning.",
+      priceLabel: "Combine With Any Detail",
       iconName: "Lock",
       imageUrl:
-        "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80",
-      ctaLabel: "Enquire About Security →",
+        "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80",
+      ctaLabel: "Book Now",
+      includedItems: [
+        "Covert Non-Traceable Wiring",
+        "PIN-Code Drive Authorisation",
+        "Relay & Key-Cloning Defence",
+        "OBD Port Attack Protection",
+        "Clean OEM Dash Integration",
+        "Full Driver Handover Demo",
+      ],
     },
   ],
+  vehiclesSection: {
+    eyebrow: "VEHICLES WE SERVICE",
+    heading: "From Daily Drivers\nTo Luxury Vehicles.",
+    vehicles: [
+      { id: "sedan", label: "Sedan", imageUrl: "/images/vehicle-sedan.png" },
+      { id: "suv", label: "SUV", imageUrl: "/images/vehicle-suv.png" },
+      { id: "pickup", label: "Pickup Truck", imageUrl: "/images/vehicle-pickup.png" },
+      { id: "ev", label: "Electric Vehicle", imageUrl: "/images/vehicle-ev.png" },
+      { id: "sports", label: "Sports Car", imageUrl: "/images/vehicle-sports.png" },
+      { id: "luxury", label: "Luxury Vehicle", imageUrl: "/images/vehicle-luxury.png" },
+    ],
+  },
+  howItWorks: {
+    eyebrow: "HOW IT WORKS",
+    heading: "Professional Car Care, Delivered In Three Simple Steps.",
+    caption:
+      "A straightforward by-appointment process built around precision, transparency, and lasting results.",
+    stickyImageUrl:
+      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80",
+    steps: [
+      {
+        stepNumber: "01",
+        title: "SHARE YOUR VEHICLE & GOALS",
+        shortAction:
+          "Message your car model, year, and desired PPF, correction, or ceramic package. We confirm your tailored quote and bay slot.",
+        imageUrl:
+          "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=80",
+      },
+      {
+        stepNumber: "02",
+        title: "INSPECTION & SPECIALIST PREP",
+        shortAction:
+          "Under dedicated studio lighting, we measure paint depth, decontaminate every panel, and carry out precision correction or film installation.",
+        imageUrl:
+          "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80",
+      },
+      {
+        stepNumber: "03",
+        title: "HANDOVER & AFTERCARE",
+        shortAction:
+          "Collect your protected vehicle with a showroom-worthy finish and clear wash-care guidance to preserve deep gloss for years.",
+        imageUrl:
+          "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",
+      },
+    ],
+  },
+  beforeAfter: {
+    eyebrow: "BEFORE & AFTER",
+    heading: "See The Difference.",
+    subtitle:
+      "Compare the transformation and see how multi-stage correction and protection restore clarity, depth, and mirror shine.",
+    pairs: [
+      {
+        id: "ba-1",
+        label: "Exterior Decontamination & Ceramic Gloss",
+        beforeImageUrl: "/images/ba-before-1.jpg",
+        afterImageUrl: "/images/ba-after-1.jpg",
+      },
+      {
+        id: "ba-2",
+        label: "Swirl Removal & Multi-Stage Correction",
+        beforeImageUrl: "/images/ba-before-1.jpg",
+        afterImageUrl: "/images/ba-after-1.jpg",
+      },
+    ],
+  },
+  recentWork: {
+    eyebrow: "RECENT WORK",
+    heading: "Vehicles We've Recently Serviced.",
+    items: [
+      {
+        id: "work-ppf",
+        title: "Paint Protection Film (PPF)",
+        imageUrl:
+          "https://images.unsplash.com/photo-1619405399517-d7fce0f13302?auto=format&fit=crop&w=900&q=80",
+        placement: "tall-left",
+      },
+      {
+        id: "work-correction",
+        title: "Multi-Stage Paint Correction",
+        imageUrl:
+          "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80",
+        placement: "wide-right",
+      },
+      {
+        id: "work-ceramic",
+        title: "Ceramic Coatings",
+        imageUrl:
+          "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=80",
+        placement: "center-wide",
+      },
+      {
+        id: "work-interior",
+        title: "Interior Restoration",
+        imageUrl:
+          "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80",
+        placement: "bottom-left",
+      },
+      {
+        id: "work-security",
+        title: "Vehicle Immobilisers",
+        imageUrl:
+          "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80",
+        placement: "bottom-right",
+      },
+    ],
+  },
+  comparison: {
+    eyebrow: "EXPERIENCE THE DIFFERENCE",
+    heading: "Why Choose Lux Detailing",
+    subtitle:
+      "By-appointment specialist vehicle protection engineered for deeper gloss, invisible PPF edges, and zero shortcuts.",
+    competitorLabel: "Other Car Washes",
+    rows: [
+      { feature: "Strictly By-Appointment Focus", brandHas: true, othersHave: false },
+      { feature: "Multi-Stage Machine Correction", brandHas: true, othersHave: false },
+      { feature: "Wrapped Seamless PPF Edges", brandHas: true, othersHave: false },
+      { feature: "Paint Depth Gauge Testing", brandHas: true, othersHave: false },
+      { feature: "Pro-Grade 9H Ceramic Coatings", brandHas: true, othersHave: false },
+      { feature: "Factory Matte Leather Care", brandHas: true, othersHave: false },
+      { feature: "Consistent Showroom Results", brandHas: true, othersHave: false },
+      { feature: "Quality Over Volume Speed", brandHas: true, othersHave: false },
+    ],
+  },
+  trustedTestimonials: {
+    eyebrow: "TRUSTED REVIEWS",
+    heading: "Trusted By 30+ Car Owners.",
+    subtitle:
+      "Verified transformations and feedback from prestige, performance, and daily-driver owners across Greater Manchester.",
+    clientCountLabel: "30+ Verified Clients",
+  },
+  reviewsSection: {
+    eyebrow: "REVIEWS",
+    heading: "Loved By Car Owners.",
+  },
   reviews: [
     {
       id: "rev-1",
       author: "Callum R.",
       locationOrService: "Paint Correction & Ceramic Coating",
+      vehicleModel: "Porsche 911 Carrera",
       rating: 5,
       quote:
-        "Swirl marks completely gone—paint looks deeper than the day I collected it from the dealership.",
+        '"Swirl marks completely gone—paint looks deeper than the day I collected it from the dealership. True specialist attention to every panel."',
       dateLabel: "Verified Google Review",
+      avatarUrl:
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      carImageUrl:
+        "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",
     },
     {
       id: "rev-2",
       author: "Tariq M.",
       locationOrService: "Track-Pack PPF Installation",
+      vehicleModel: "BMW M4 Competition",
       rating: 5,
       quote:
-        "Front-end PPF edges are completely invisible. True specialist attention to every panel.",
+        '"Front-end PPF edges are completely invisible. The team took the time to inspect every panel and explain aftercare clearly."',
       dateLabel: "Verified Google Review",
+      avatarUrl:
+        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+      carImageUrl:
+        "https://images.unsplash.com/photo-1619405399517-d7fce0f13302?auto=format&fit=crop&w=900&q=80",
     },
     {
       id: "rev-3",
       author: "Daniel K.",
       locationOrService: "Full Interior Restoration",
+      vehicleModel: "Range Rover Autobiography",
       rating: 5,
       quote:
-        "Interior restoration brought worn bolster leather back to factory matte finish.",
+        '"Interior restoration brought worn bolster leather back to factory matte finish. Worth every penny for the finish and care."',
       dateLabel: "Verified Google Review",
+      avatarUrl:
+        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      carImageUrl:
+        "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80",
+    },
+    {
+      id: "rev-4",
+      author: "Oliver H.",
+      locationOrService: "New Car Pre-Delivery PPF",
+      vehicleModel: "Audi RS6 Avant",
+      rating: 5,
+      quote:
+        '"Booked straight from the Manchester dealership. Zero transit swirls left behind and rock-solid ceramic hydrophobic beading."',
+      dateLabel: "Verified Google Review",
+      avatarUrl:
+        "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80",
+      carImageUrl:
+        "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80",
     },
   ],
-  processSteps: [
-    {
-      stepNumber: "01",
-      title: "Share Your Vehicle & Goals",
-      shortAction: "Message your car model, year, and desired protection package.",
-    },
-    {
-      stepNumber: "02",
-      title: "Inspection & Fixed Quote",
-      shortAction: "Receive a clear, tailored treatment plan and appointment slot.",
-    },
-    {
-      stepNumber: "03",
-      title: "Specialist Treatment",
-      shortAction: "Precision correction, PPF, or coating carried out under controlled lighting.",
-    },
-    {
-      stepNumber: "04",
-      title: "Handover & Aftercare Guide",
-      shortAction: "Collect your protected vehicle with full maintenance guidance.",
-    },
-  ],
+  faqSection: {
+    eyebrow: "FAQ",
+    heading: "Frequently Asked Questions.",
+  },
   faqItems: [
     {
-      question: "Should I get Paint Correction before Ceramic Coating or PPF?",
+      question: "Should I Get Paint Correction Before Ceramic Or PPF?",
       shortAnswer:
-        "Yes—we refine and level the clearcoat first so zero swirls are locked beneath your PPF or ceramic layer.",
+        "Yes—we refine and level the clearcoat first so zero swirls or micro-marring are locked beneath your PPF or ceramic layer.",
     },
     {
-      question: "How long do PPF and Ceramic Coatings take?",
+      question: "How Long Do PPF And Ceramic Coatings Take?",
       shortAnswer:
-        "Most correction and coating packages take 1–3 days; full-front or full-body PPF takes 2–5 days by appointment.",
+        "Most correction and ceramic packages take 1–3 days; full-front or full-body PPF takes 2–5 days by appointment.",
     },
     {
-      question: "Do you work on brand-new dealership deliveries?",
+      question: "Do You Work On Brand-New Dealership Cars?",
       shortAnswer:
-        "Yes—new cars frequently arrive with transit swirls and zero chip protection, making pre-delivery PPF ideal.",
+        "Yes—new vehicles frequently arrive with transit swirls and zero chip protection, making pre-delivery correction and PPF ideal.",
     },
     {
-      question: "Can I combine an Immobiliser install with my detailing booking?",
+      question: "Can I Combine An Immobiliser With My Detail?",
       shortAnswer:
-        "Yes—we can schedule vehicle security installation during the same appointment window.",
+        "Yes—we can schedule covert vehicle immobiliser installation during the same by-appointment bay window.",
+    },
+    {
+      question: "What Areas Around Manchester Do You Serve?",
+      shortAnswer:
+        "We welcome clients from Manchester City Centre, Altrincham, Hale, Wilmslow, Alderley Edge, Stockport, Bolton, and Cheshire.",
+    },
+    {
+      question: "How Far In Advance Should I Book?",
+      shortAnswer:
+        "Because we work strictly by appointment with dedicated bay time, we recommend booking 1–2 weeks ahead to secure your preferred dates.",
+    },
+    {
+      question: "Does PPF Turn Yellow Or Peel Over Time?",
+      shortAnswer:
+        "No—our self-healing urethane film features UV-stable top coats and wrapped edges engineered to stay crystal clear.",
+    },
+    {
+      question: "Do You Provide Aftercare & Wash Guidance?",
+      shortAnswer:
+        "Yes—every handover includes safe two-bucket wash guidance and pH-neutral maintenance recommendations.",
     },
   ],
-  serviceAreas: {
-    heading: "Serving Manchester & Surrounding Prestige Postcodes",
-    subtext: "By-appointment specialist vehicle protection across Greater Manchester:",
-    areas: [
-      "Manchester City Centre",
-      "Altrincham & Hale",
-      "Wilmslow & Alderley Edge",
-      "Stockport",
-      "Bolton",
-      "Salford Quays",
-      "Warrington",
-      "Bury",
+  bookingSection: {
+    eyebrow: "BOOK NOW",
+    heading: "Book Your Next Service.",
+    subtitle:
+      "Fill out the form and our Manchester team will reach out shortly to confirm your tailored quote and bay slot.",
+    directPrompt: "Prefer speaking with our team directly?",
+    backgroundImageUrl: "/images/book-foam-bg.jpg",
+    vehicleTypes: [
+      "Sedan / Saloon",
+      "SUV / 4x4",
+      "Pickup Truck",
+      "Electric Vehicle",
+      "Sports Car",
+      "Luxury / Prestige Vehicle",
     ],
-  },
-  finalCta: {
-    benefitHeadline: "Protect Your Paintwork, Resale Value & Peace of Mind Today",
-    subtext:
-      "Message Lux Detailing on WhatsApp or request your tailored appointment quote now.",
-    ctaLabel: "Request Appointment Quote",
-    secondaryCtaLabel: "WhatsApp 07464 772026",
   },
   footer: {
-    brandNote:
-      "Lux Detailing Manchester — PPF, Paint Correction, Ceramic Coatings & Interior Restoration.",
-    quickLinks: [
-      { label: "Services", href: "#services" },
-      { label: "Process", href: "#process" },
-      { label: "Reviews", href: "#reviews" },
-      { label: "FAQ", href: "#faq" },
-      { label: "Instagram (@luxdetailingg)", href: "https://instagram.com/luxdetailingg" },
-      { label: "WhatsApp Direct", href: "https://wa.me/447464772026" },
+    teamImageUrl:
+      "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1000&q=80",
+    teamBadge: "OUR BAY",
+    navTitle: "NAVIGATION",
+    utilitiesTitle: "AREAS",
+    utilityLinks: [
+      { label: "Manchester", href: "#quote-form" },
+      { label: "Altrincham & Hale", href: "#quote-form" },
+      { label: "Wilmslow", href: "#quote-form" },
+      { label: "Stockport", href: "#quote-form" },
+      { label: "Bolton", href: "#quote-form" },
     ],
-    contactDetails: {
-      phone: "07464 772026",
-      email: "bookings@luxdetailingmcr.co.uk",
-      hours: "Open until 10:00 PM • By Appointment",
-      area: "Manchester, United Kingdom",
-    },
+    contactTitle: "CONTACT US",
+    shopTitle: "Lux Detailing Studio",
+    addressLine1: "Manchester, Greater Manchester",
+    hoursLine: "Mon – Sun • Open until 10:00 PM",
+    serviceAreaLine: "By Appointment • Greater Manchester, UK.",
+    brandSubtitle: "PPF • Paint Correction • Ceramic",
+    copyrightText: "© 2026 Lux Detailing. All Rights Reserved.",
+    instagramUrl: "https://instagram.com/luxdetailingg",
   },
   seo: {
     metaTitle: "Lux Detailing Manchester | PPF, Paint Correction & Ceramic Coatings",

@@ -1,36 +1,43 @@
-import { ActionCtaBand } from "@/components/ActionCtaBand";
+import { AboutSection } from "@/components/AboutSection";
+import { BeforeAfterSection } from "@/components/BeforeAfterSection";
+import { BookingSection } from "@/components/BookingSection";
+import { ComparisonSection } from "@/components/ComparisonSection";
 import { FaqSection } from "@/components/FaqSection";
 import { FinalCtaFooter } from "@/components/FinalCtaFooter";
 import { Hero } from "@/components/Hero";
-import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { Navbar } from "@/components/Navbar";
-import { ProblemSection } from "@/components/ProblemSection";
 import { ProcessSection } from "@/components/ProcessSection";
 import { QuoteSelectionProvider } from "@/components/QuoteSelectionContext";
-import { ReviewsAndAreasSection } from "@/components/ReviewsAndAreasSection";
+import { RecentWorkSection } from "@/components/RecentWorkSection";
+import { ReviewsSection } from "@/components/ReviewsSection";
 import { ServicesSection } from "@/components/ServicesSection";
-import { SolutionSection } from "@/components/SolutionSection";
-import { TopProofsSection } from "@/components/TopProofsSection";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { TrustedTestimonialsSection } from "@/components/TrustedTestimonialsSection";
+import { VehiclesSection } from "@/components/VehiclesSection";
 
 export default function HomePage() {
   return (
-    <QuoteSelectionProvider>
-      <div className="min-h-screen bg-white text-[#0F172A]">
-        <Navbar />
-        <main>
-          <Hero />
-          <TopProofsSection />
-          <ProblemSection />
-          <SolutionSection />
-          <ServicesSection />
-          <ProcessSection />
-          <ReviewsAndAreasSection />
-          <FaqSection />
-          <ActionCtaBand />
-        </main>
-        <FinalCtaFooter />
-        <MobileStickyBar />
-      </div>
-    </QuoteSelectionProvider>
+    <SmoothScrollProvider>
+      <QuoteSelectionProvider>
+        <div className="relative min-h-screen bg-[#010101] text-white">
+          <Navbar />
+          <main>
+            <Hero />
+            <TrustedTestimonialsSection />
+            <AboutSection />
+            <ServicesSection />
+            <VehiclesSection />
+            <ProcessSection />
+            <BeforeAfterSection />
+            <RecentWorkSection />
+            <ComparisonSection />
+            <ReviewsSection />
+            <FaqSection />
+            <BookingSection />
+          </main>
+          <FinalCtaFooter />
+        </div>
+      </QuoteSelectionProvider>
+    </SmoothScrollProvider>
   );
 }
