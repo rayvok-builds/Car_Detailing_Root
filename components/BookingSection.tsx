@@ -59,7 +59,7 @@ export function BookingSection() {
   return (
     <section
       id="quote-form"
-      className="relative overflow-hidden bg-[#010101] py-20 text-white lg:py-28"
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-[#010101] py-20 text-white lg:py-28"
     >
       {/* Full-bleed Monochrome Foam Wheel Background */}
       <div className="absolute inset-0">
@@ -75,7 +75,7 @@ export function BookingSection() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto px-5 sm:px-8">
+      <div className="relative z-10 mx-auto w-full px-5 sm:px-8">
         <div className="grid items-stretch gap-10 lg:grid-cols-12">
           {/* Left Column */}
           <div className="flex flex-col justify-between gap-10 lg:col-span-5">

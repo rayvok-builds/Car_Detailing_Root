@@ -23,8 +23,11 @@ export function ServicesSection() {
   if (!activeService) return null;
 
   return (
-    <section id="services" className="bg-[#010101] py-20 text-white lg:py-28">
-      <div className="mx-auto px-5 sm:px-8">
+    <section
+      id="services"
+      className="flex min-h-screen flex-col justify-center bg-[#010101] py-20 text-white lg:py-28"
+    >
+      <div className="mx-auto w-full px-5 sm:px-8">
         {/* Centered Header */}
         <div className="mx-auto max-w-3xl text-center">
           <TextReveal>

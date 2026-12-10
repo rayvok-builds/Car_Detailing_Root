@@ -12,8 +12,8 @@ export function ComparisonSection() {
   const { comparison } = businessData;
 
   return (
-    <section className="bg-[#E5E5E5] py-20 text-[#010101] lg:py-28">
-      <div className="mx-auto px-5 sm:px-8">
+    <section className="flex min-h-screen flex-col justify-center bg-[#E5E5E5] py-20 text-[#010101] lg:py-28">
+      <div className="mx-auto w-full px-5 sm:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <TextReveal>
             <EyebrowTag label={comparison.eyebrow} tone="light" centered />

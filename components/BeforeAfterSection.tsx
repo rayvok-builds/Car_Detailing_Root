@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeftRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { businessData } from "@/data/businessData";
 import { EyebrowTag, SectionHeading, SectionSubheading } from "./BrandElements";
@@ -11,19 +11,50 @@ export function BeforeAfterSection() {
   const { beforeAfter } = businessData;
   const [pairIndex, setPairIndex] = useState(0);
   const [sliderPercent, setSliderPercent] = useState(50);
+  const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const isDraggingRef = useRef(false);
 
   const pairs = beforeAfter.pairs;
   const currentPair = pairs[pairIndex] ?? pairs[0];
-  if (!currentPair) return null;
 
   function updateFromClientX(clientX: number) {
     const rect = containerRef.current?.getBoundingClientRect();
-    if (!rect) return;
+    if (!rect || rect.width === 0) return;
     const raw = ((clientX - rect.left) / rect.width) * 100;
     setSliderPercent(Math.max(5, Math.min(95, raw)));
   }
+
+  useEffect(() => {
+    if (!isDragging) return;
+
+    function handlePointerMove(e: PointerEvent) {
+      updateFromClientX(e.clientX);
+    }
+
+    function handleMouseMove(e: MouseEvent) {
+      updateFromClientX(e.clientX);
+    }
+
+    function stopDragging() {
+      setIsDragging(false);
+    }
+
+    window.addEventListener("pointermove", handlePointerMove);
+    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("pointerup", stopDragging);
+    window.addEventListener("mouseup", stopDragging);
+    window.addEventListener("pointercancel", stopDragging);
+
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("pointerup", stopDragging);
+      window.removeEventListener("mouseup", stopDragging);
+      window.removeEventListener("pointercancel", stopDragging);
+    };
+  }, [isDragging]);
+
+  if (!currentPair) return null;
 
   function handlePrev() {
     setPairIndex((prev) => (prev - 1 + pairs.length) % pairs.length);
@@ -34,8 +65,11 @@ export function BeforeAfterSection() {
   }
 
   return (
-    <section id="results" className="bg-[#010101] py-20 text-white lg:py-24">
-      <div className="mx-auto px-5 sm:px-8">
+    <section
+      id="results"
+      className="flex min-h-screen flex-col justify-center bg-[#010101] py-20 text-white lg:py-24"
+    >
+      <div className="mx-auto w-full px-5 sm:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <TextReveal>
             <EyebrowTag label={beforeAfter.eyebrow} tone="dark" centered />
@@ -63,22 +97,18 @@ export function BeforeAfterSection() {
           <div
             ref={containerRef}
             onPointerDown={(e) => {
-              isDraggingRef.current = true;
-              (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
+              e.preventDefault();
+              setIsDragging(true);
               updateFromClientX(e.clientX);
             }}
-            onPointerMove={(e) => {
-              if (isDraggingRef.current) {
-                updateFromClientX(e.clientX);
-              }
+            onMouseDown={(e) => {
+              e.preventDefault();
+              setIsDragging(true);
+              updateFromClientX(e.clientX);
             }}
-            onPointerUp={() => {
-              isDraggingRef.current = false;
-            }}
-            onPointerCancel={() => {
-              isDraggingRef.current = false;
-            }}
-            className="relative aspect-[16/10] w-full cursor-ew-resize select-none overflow-hidden rounded-[4px] border border-[#222222] bg-[#1B1B1B] touch-none"
+            className={`relative aspect-[16/10] w-full select-none overflow-hidden rounded-[4px] border border-[#222222] bg-[#1B1B1B] touch-none ${
+              isDragging ? "cursor-grabbing" : "cursor-grab"
+            }`}
             role="slider"
             aria-label="Before and after comparison slider"
             aria-valuemin={5}
@@ -94,16 +124,18 @@ export function BeforeAfterSection() {
             }}
           >
             {/* After Layer (Full Base) */}
-            <SafeImage
-              src={currentPair.afterImageUrl}
-              alt={`${currentPair.label} - After`}
-              sizes="(max-width: 768px) 100vw, 800px"
-              className="object-cover"
-            />
+            <div className="pointer-events-none absolute inset-0 select-none">
+              <SafeImage
+                src={currentPair.afterImageUrl}
+                alt={`${currentPair.label} - After`}
+                sizes="(max-width: 768px) 100vw, 800px"
+                className="object-cover"
+              />
+            </div>
 
             {/* Before Layer (Clipped Left Side) */}
             <div
-              className="absolute inset-0 overflow-hidden"
+              className="pointer-events-none absolute inset-0 select-none overflow-hidden"
               style={{ clipPath: `inset(0 ${100 - sliderPercent}% 0 0)` }}
             >
               <SafeImage
@@ -127,7 +159,11 @@ export function BeforeAfterSection() {
               className="pointer-events-none absolute inset-y-0 w-[2px] -translate-x-1/2 bg-white shadow-md"
               style={{ left: `${sliderPercent}%` }}
             >
-              <div className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#010101] shadow-lg">
+              <div
+                className={`absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#010101] shadow-lg ${
+                  isDragging ? "scale-105 cursor-grabbing" : "cursor-grab"
+                }`}
+              >
                 <ArrowLeftRight className="h-4 w-4" />
               </div>
             </div>

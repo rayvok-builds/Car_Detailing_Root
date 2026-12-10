@@ -11,8 +11,11 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="bg-[#E5E5E5] py-20 text-[#010101] lg:py-28">
-      <div className="mx-auto px-5 sm:px-8">
+    <section
+      id="faq"
+      className="flex min-h-screen flex-col justify-center bg-[#E5E5E5] py-20 text-[#010101] lg:py-28"
+    >
+      <div className="mx-auto w-full px-5 sm:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <TextReveal>
             <EyebrowTag label={faqSection.eyebrow} tone="light" centered />

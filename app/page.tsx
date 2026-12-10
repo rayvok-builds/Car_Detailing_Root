@@ -9,11 +9,9 @@ import { Navbar } from "@/components/Navbar";
 import { ProcessSection } from "@/components/ProcessSection";
 import { QuoteSelectionProvider } from "@/components/QuoteSelectionContext";
 import { RecentWorkSection } from "@/components/RecentWorkSection";
-import { ReviewsSection } from "@/components/ReviewsSection";
 import { ServicesSection } from "@/components/ServicesSection";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { TrustedTestimonialsSection } from "@/components/TrustedTestimonialsSection";
-import { VehiclesSection } from "@/components/VehiclesSection";
 
 export default function HomePage() {
   return (
@@ -26,12 +24,10 @@ export default function HomePage() {
             <TrustedTestimonialsSection />
             <AboutSection />
             <ServicesSection />
-            <VehiclesSection />
             <ProcessSection />
             <BeforeAfterSection />
             <RecentWorkSection />
             <ComparisonSection />
-            <ReviewsSection />
             <FaqSection />
             <BookingSection />
           </main>

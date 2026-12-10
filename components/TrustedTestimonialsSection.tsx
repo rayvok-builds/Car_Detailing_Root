@@ -1,10 +1,6 @@
 import { Star } from "lucide-react";
 import { businessData } from "@/data/businessData";
-import {
-  EyebrowTag,
-  SectionHeading,
-  SectionSubheading,
-} from "./BrandElements";
+import { SectionHeading } from "./BrandElements";
 import { SafeImage } from "./SafeImage";
 import { TextReveal } from "./TextReveal";
 
@@ -13,30 +9,22 @@ export function TrustedTestimonialsSection() {
   const topThree = reviews.slice(0, 3);
 
   return (
-    <section className="bg-[#010101] py-20 text-white lg:py-28">
-      <div className="mx-auto px-5 sm:px-8">
-        {/* Header with Google 5-Star + 30+ Clients Widget Theme */}
-        <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-          <div className="max-w-3xl">
-            <TextReveal>
-              <EyebrowTag label={trustedTestimonials.eyebrow} tone="dark" />
-            </TextReveal>
-            <TextReveal delay={80} className="mt-3">
-              <SectionHeading tone="dark">
-                {trustedTestimonials.heading}
-              </SectionHeading>
-            </TextReveal>
-            <TextReveal delay={140} className="mt-4">
-              <SectionSubheading tone="dark">
-                {trustedTestimonials.subtitle}
-              </SectionSubheading>
-            </TextReveal>
-          </div>
+    <section
+      id="reviews"
+      className="flex min-h-screen flex-col justify-center bg-white py-16 text-[#010101] lg:py-24"
+    >
+      <div className="mx-auto w-full px-4 sm:px-8">
+        {/* Header: Single Heading + Google 5-Star / 30+ Clients Widget */}
+        <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+          <TextReveal>
+            <SectionHeading tone="light">
+              {trustedTestimonials.heading}
+            </SectionHeading>
+          </TextReveal>
 
-          {/* Google Review Widget Theme Card */}
-          <TextReveal delay={180}>
-            <div className="flex items-center gap-4 rounded-[4px] border border-[#E5E5E5] bg-white px-5 py-4 text-[#010101] shadow-lg">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F5F5F5]">
+          <TextReveal delay={140}>
+            <div className="flex items-center gap-4 rounded-[4px] border border-[#E5E5E5] bg-[#F8F8F8] px-5 py-3.5 text-[#010101] shadow-xs">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white shadow-2xs">
                 <svg viewBox="0 0 24 24" className="h-6 w-6" aria-label="Google">
                   <path
                     fill="#4285F4"
@@ -71,7 +59,7 @@ export function TrustedTestimonialsSection() {
                     {socialProof.googleRating}
                   </span>
                 </div>
-                <div className="mt-1 text-xs font-medium text-[#010101]">
+                <div className="mt-1 text-xs font-medium text-[#666666]">
                   Google Reviews • {trustedTestimonials.clientCountLabel}
                 </div>
               </div>
@@ -79,21 +67,18 @@ export function TrustedTestimonialsSection() {
           </TextReveal>
         </div>
 
-        {/* Top 3 Car Image + Customer Feedback Cards */}
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+        {/* Top 3 Car Image + Customer Feedback Cards (No car model names) */}
+        <div className="mt-10 grid gap-5 md:grid-cols-3 lg:mt-12">
           {topThree.map((review, index) => (
             <TextReveal key={review.id} delay={index * 90}>
-              <article className="flex h-full flex-col overflow-hidden rounded-[4px] border border-[#222222] bg-[#1B1B1B]">
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#010101]">
+              <article className="flex h-full flex-col overflow-hidden rounded-[4px] border border-[#E5E5E5] bg-[#F8F8F8]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#E5E5E5]">
                   <SafeImage
                     src={review.carImageUrl}
-                    alt={`${review.vehicleModel} — ${review.locationOrService}`}
+                    alt={`${review.author} — ${review.locationOrService}`}
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover transition-transform duration-500 hover:scale-[1.03]"
                   />
-                  <span className="absolute left-3 top-3 rounded-[3px] bg-[#010101]/80 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[#E5E5E5] backdrop-blur-xs">
-                    {review.vehicleModel}
-                  </span>
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between p-6">
@@ -102,21 +87,21 @@ export function TrustedTestimonialsSection() {
                       {Array.from({ length: review.rating }).map((_, i) => (
                         <Star
                           key={i}
-                          className="h-3.5 w-3.5 fill-[#F59E0B] text-[#F59E0B]"
+                          className="h-4 w-4 fill-[#F59E0B] text-[#F59E0B]"
                         />
                       ))}
                     </div>
-                    <p className="mt-4 text-[15px] leading-[1.6] text-[#E5E5E5]">
+                    <p className="mt-4 text-[16px] leading-[24px] text-[#010101]">
                       {review.quote}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-[#222222] pt-4">
+                  <div className="mt-6 flex items-center justify-between border-t border-[#E5E5E5] pt-4">
                     <div>
                       <div className="text-sm font-medium text-[#FD5303]">
                         {review.author}
                       </div>
-                      <div className="text-xs text-[#AAAAAA]">
+                      <div className="text-xs text-[#666666]">
                         {review.locationOrService}
                       </div>
                     </div>

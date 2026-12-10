@@ -7,8 +7,8 @@ export function AboutSection() {
   const { about } = businessData;
 
   return (
-    <section className="bg-[#E5E5E5] py-20 text-[#010101] lg:py-28">
-      <div className="mx-auto px-5 sm:px-8">
+    <section className="flex min-h-screen flex-col justify-center bg-[#E5E5E5] py-20 text-[#010101] lg:py-28">
+      <div className="mx-auto w-full px-5 sm:px-8">
         {/* Editorial Top Row */}
         <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-4">
