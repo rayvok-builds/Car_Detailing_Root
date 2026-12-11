@@ -29,7 +29,10 @@ export interface BeforeAfterPair {
 export interface RecentWorkItem {
   id: string;
   title: string;
-  imageUrl: string;
+  mediaType?: "image" | "video";
+  imageUrl?: string;
+  imageUrls?: string[];
+  videoUrl?: string;
   placement:
     | "tall-left"
     | "wide-right"
@@ -57,7 +60,8 @@ export interface ReviewItem {
   quote: string;
   dateLabel: string;
   avatarUrl: string;
-  carImageUrl: string;
+  carImageUrl?: string;
+  carImageUrls?: string[];
 }
 
 export interface FaqItem {
@@ -237,7 +241,7 @@ export const businessData: BusinessConfig = {
     city: "Manchester",
     regionOrCountry: "UK",
     logoText: "LUX DETAILING",
-    logoImageUrl: "",
+    logoImageUrl: "https://res.cloudinary.com/weraac7q/image/upload/v1796975935/TDM_PRIME_SHINE_mobile_Valeting_services.jpg",
     accentColor: "#FD5303",
     accentHoverColor: "#E04802",
   },
@@ -308,6 +312,11 @@ export const businessData: BusinessConfig = {
         "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
       carImageUrl:
         "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",
+      carImageUrls: [
+        "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80",
+      ],
     },
     {
       id: "rev-2",
@@ -321,6 +330,10 @@ export const businessData: BusinessConfig = {
         "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
       carImageUrl:
         "https://images.unsplash.com/photo-1619405399517-d7fce0f13302?auto=format&fit=crop&w=900&q=80",
+      carImageUrls: [
+        "https://images.unsplash.com/photo-1619405399517-d7fce0f13302?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80",
+      ],
     },
     {
       id: "rev-3",
@@ -334,6 +347,10 @@ export const businessData: BusinessConfig = {
         "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
       carImageUrl:
         "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80",
+      carImageUrls: [
+        "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80",
+      ],
     },
   ],
 
@@ -577,36 +594,68 @@ export const businessData: BusinessConfig = {
       {
         id: "work-valet",
         title: "Maintenance Valet",
-        imageUrl:
-          "https://images.unsplash.com/photo-1619405399517-d7fce0f13302?auto=format&fit=crop&w=900&q=80",
+        mediaType: "video",
+        imageUrl: "",
+        imageUrls: [],
+        videoUrl:
+          "https://res.cloudinary.com/dxr3pcmsa/video/upload/v1796899777/AUUbXhbNMSV3RpHIcecMIGpws_q9gaby.mp4",
         placement: "tall-left",
       },
       {
         id: "work-correction",
         title: "Paint Correction & Machine Polish",
+        mediaType: "image",
         imageUrl:
           "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80",
+        imageUrls: [
+          "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1619405399517-d7fce0f13302?auto=format&fit=crop&w=1000&q=80",
+        ],
+        videoUrl: "",
         placement: "wide-right",
       },
       {
         id: "work-ceramic",
         title: "Ceramic Coating Protection",
+        mediaType: "image",
         imageUrl:
           "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=80",
+        imageUrls: [
+          "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=1000&q=80",
+        ],
+        videoUrl: "",
         placement: "center-wide",
       },
       {
         id: "work-interior",
         title: "Full Interior & Exterior Deep Clean",
+        mediaType: "image",
         imageUrl:
           "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80",
+        imageUrls: [
+          "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1619405399517-d7fce0f13302?auto=format&fit=crop&w=900&q=80",
+        ],
+        videoUrl: "",
         placement: "bottom-left",
       },
       {
         id: "work-unit",
         title: "Private Manchester Unit Finishes",
+        mediaType: "image",
         imageUrl:
           "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80",
+        imageUrls: [
+          "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80",
+        ],
+        videoUrl: "",
         placement: "bottom-right",
       },
     ],

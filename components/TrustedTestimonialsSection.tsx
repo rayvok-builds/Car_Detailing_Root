@@ -1,8 +1,132 @@
-import { Star } from "lucide-react";
-import { businessData } from "@/data/businessData";
+"use client";
+
+import { useState, type TouchEvent } from "react";
+import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { businessData, type ReviewItem } from "@/data/businessData";
 import { SectionHeading } from "./BrandElements";
 import { SafeImage } from "./SafeImage";
 import { TextReveal } from "./TextReveal";
+
+function getReviewImages(review: ReviewItem): string[] {
+  const rawList =
+    review.carImageUrls && review.carImageUrls.length > 0
+      ? review.carImageUrls
+      : review.carImageUrl
+        ? [review.carImageUrl]
+        : [];
+
+  return rawList.map((url) => url.trim()).filter(Boolean);
+}
+
+function TestimonialImageSlider({
+  images,
+  altBase,
+}: {
+  images: string[];
+  altBase: string;
+}) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+
+  const count = images.length;
+  const safeIndex = count > 0 ? activeIndex % count : 0;
+  const currentSrc = images[safeIndex] ?? "";
+
+  const goPrev = () => {
+    if (count <= 1) return;
+    setActiveIndex((prev) => (prev - 1 + count) % count);
+  };
+
+  const goNext = () => {
+    if (count <= 1) return;
+    setActiveIndex((prev) => (prev + 1) % count);
+  };
+
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    setTouchStartX(e.touches[0]?.clientX ?? null);
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    if (touchStartX === null || count <= 1) return;
+    const endX = e.changedTouches[0]?.clientX;
+    if (typeof endX !== "number") return;
+    const delta = touchStartX - endX;
+    if (Math.abs(delta) > 36) {
+      if (delta > 0) goNext();
+      else goPrev();
+    }
+    setTouchStartX(null);
+  };
+
+  return (
+    <div
+      className="group relative aspect-[16/10] w-full overflow-hidden bg-[#E5E5E5]"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
+      <SafeImage
+        key={currentSrc}
+        src={currentSrc}
+        alt={count > 1 ? `${altBase} (${safeIndex + 1} of ${count})` : altBase}
+        sizes="(max-width: 768px) 100vw, 33vw"
+        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+      />
+
+      {count > 1 && (
+        <>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/45 to-transparent" />
+
+          <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-full bg-black/65 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-xs">
+            {safeIndex + 1} / {count}
+          </span>
+
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous vehicle image"
+            className="absolute left-2.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white transition-colors hover:bg-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FD5303]"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next vehicle image"
+            className="absolute right-2.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white transition-colors hover:bg-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FD5303]"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+
+          <div
+            className="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5"
+            role="tablist"
+            aria-label="Vehicle photos"
+          >
+            {images.map((url, idx) => {
+              const isActive = idx === safeIndex;
+              return (
+                <button
+                  key={`${url}-${idx}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`View image ${idx + 1} of ${count}`}
+                  onClick={() => setActiveIndex(idx)}
+                  className={`h-2 rounded-full transition-all ${
+                    isActive
+                      ? "w-5 bg-[#FD5303]"
+                      : "w-2 bg-white/75 hover:bg-white"
+                  }`}
+                />
+              );
+            })}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 export function TrustedTestimonialsSection() {
   const { trustedTestimonials, reviews, socialProof } = businessData;
@@ -73,14 +197,10 @@ export function TrustedTestimonialsSection() {
           {topThree.map((review, index) => (
             <TextReveal key={review.id} delay={index * 90}>
               <article className="flex h-full flex-col overflow-hidden rounded-[6px] border border-[#D4D4D4] bg-[#F5F5F5]">
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#E5E5E5]">
-                  <SafeImage
-                    src={review.carImageUrl}
-                    alt={`${review.author} — ${review.locationOrService}`}
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-500 hover:scale-[1.03]"
-                  />
-                </div>
+                <TestimonialImageSlider
+                  images={getReviewImages(review)}
+                  altBase={`${review.author} — ${review.locationOrService}`}
+                />
 
                 <div className="flex flex-1 flex-col p-6">
                   {/* 1. Name (High-contrast dark) */}

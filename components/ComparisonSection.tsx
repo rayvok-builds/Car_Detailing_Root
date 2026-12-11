@@ -36,7 +36,7 @@ export function ComparisonSection() {
               {comparison.featuresColumnLabel}
             </div>
             <div className="flex items-center justify-center bg-[#010101] px-4 py-4 text-center">
-              <BrandLogo size="sm" />
+              <BrandLogo size="sm" showWordmark />
             </div>
             <div className="flex items-center justify-center bg-[#DFDFDF] px-4 py-4 text-center text-xs font-medium text-[#010101] sm:text-sm">
               {comparison.competitorLabel}

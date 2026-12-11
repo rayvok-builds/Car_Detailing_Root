@@ -7,7 +7,8 @@ import { buildWhatsAppHref } from "@/lib/links";
 import { BrandLogo, WhatsAppIcon } from "./BrandElements";
 
 export function Navbar() {
-  const { contact, navbar } = businessData;
+  const { brand, contact, navbar } = businessData;
+  const hasLogoImage = Boolean(brand.logoImageUrl?.trim());
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const whatsappHref = buildWhatsAppHref(
@@ -52,9 +53,13 @@ export function Navbar() {
         }`}
       >
         <div className="flex items-center justify-between gap-4">
-          <a href="#" className="shrink-0 focus:outline-none">
-            <BrandLogo size="sm" />
-          </a>
+          {hasLogoImage ? (
+            <a href="#" className="shrink-0 focus:outline-none">
+              <BrandLogo size="sm" />
+            </a>
+          ) : (
+            <div className="h-7 shrink-0" aria-hidden="true" />
+          )}
 
           {/* Desktop Navigation Links */}
           <nav className="hidden items-center gap-7 md:flex">

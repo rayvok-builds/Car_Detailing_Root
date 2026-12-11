@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowRight, Star } from "lucide-react";
 import { businessData } from "@/data/businessData";
+import { BrandLogoImage } from "./BrandLogoImage";
 
 export function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -17,34 +18,35 @@ export function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) 
 
 export function BrandLogo({
   size = "sm",
-  showWordmark = true,
+  showWordmark = false,
 }: {
   size?: "sm" | "lg";
   showWordmark?: boolean;
 }) {
-  const iconSize = size === "lg" ? "h-8 w-8" : "h-7 w-7";
+  const logoUrl = businessData.brand.logoImageUrl?.trim();
   const textSize = size === "lg" ? "text-xl" : "text-[17px]";
 
-  return (
-    <span className="inline-flex items-center gap-2 select-none">
-      <svg
-        viewBox="0 0 32 32"
-        fill="none"
-        className={iconSize}
-        aria-hidden="true"
+  if (!logoUrl) {
+    if (!showWordmark) return null;
+    return (
+      <span
+        className={`inline-flex items-center select-none font-sans font-semibold tracking-[-0.03em] text-white ${textSize}`}
       >
-        <path
-          d="M6 16C6 10.477 10.477 6 16 6H27L23.5 10.5H16C12.962 10.5 10.5 12.962 10.5 16C10.5 19.038 12.962 21.5 16 21.5H20.5V18H15.5L17.8 14.5H25.5V21.5C25.5 23.985 23.485 26 21 26H16C10.477 26 6 21.523 6 16Z"
-          fill="#FD5303"
-        />
-      </svg>
-      {showWordmark && (
-        <span
-          className={`font-sans font-semibold tracking-[-0.03em] text-white ${textSize}`}
-        >
-          {businessData.brand.shortWordmark}
-        </span>
-      )}
+        {businessData.brand.shortWordmark}
+      </span>
+    );
+  }
+
+  return (
+    <span className="inline-flex items-center select-none">
+      <BrandLogoImage
+        src={logoUrl}
+        alt={businessData.brand.name}
+        size={size}
+        fallbackWordmark={
+          showWordmark ? businessData.brand.shortWordmark : undefined
+        }
+      />
     </span>
   );
 }

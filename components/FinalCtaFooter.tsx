@@ -126,7 +126,7 @@ export function FinalCtaFooter() {
               <div className="flex flex-col gap-6  sm:items-start sm:gap-10 lg:max-w-2xl">
                 <div className="shrink-0">
                   <a href="#" aria-label={brand.name} className="inline-block">
-                    <BrandLogo size="lg" />
+                    <BrandLogo size="lg" showWordmark />
                   </a>
                 </div>
 
